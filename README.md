@@ -10,6 +10,6 @@ The setup website for Botty. It's plain HTML, CSS and JavaScript, with no build 
 | `visuals.js` | The 3D models drawn as text characters |
 | `three.min.js` | three.js, the 3D library (license in `three.LICENSE.txt`) |
 
-To open the download, set `DOWNLOAD_URL` at the top of `page.js` to the address of the signed `.dmg`.
+`downloads/` holds the Mac app. When it changes, update the version, link and SHA-256 code in step 4 of `index.html`.
 
 This repository is public. Don't add keys, trading data or bot code.

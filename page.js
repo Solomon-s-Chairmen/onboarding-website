@@ -1,17 +1,7 @@
 {
-// Set this to the address of the signed .dmg to open the download.
-const DOWNLOAD_URL = "";
 const $ = id => document.getElementById(id);
 const all = s => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (DOWNLOAD_URL) {
-  const link = $("download");
-  link.href = DOWNLOAD_URL;
-  link.removeAttribute("aria-disabled");
-  link.textContent = "Download Botty for Mac";
-  $("downloadnote").textContent = "For macOS 12 or later.";
-}
 
 // Setup steps. Without this script every step simply shows in order.
 document.documentElement.classList.add("js");
@@ -56,7 +46,7 @@ all(".code").forEach(box => {
 const tickets = all(".ticket"), size = $("size");
 let plan = "std";
 const packages = () => {
-  const n = +size.value, t = tickets[n].dataset, share = Math.round(950 / t.loss * 100);
+  const n = +size.value, t = tickets[n].dataset, share = Math.round(300 / t.loss * 100);
   size.style.setProperty("--at", n * 50 + "%");
   size.setAttribute("aria-valuetext", t.size);
   $("sizesay").textContent = $("gsize").textContent = t.size;
@@ -66,7 +56,7 @@ const packages = () => {
   });
   $("needle").style.strokeDasharray = share + " 100";
   $("gnum").textContent = share + "%";
-  $("gsay").textContent = `Botty at its $950 daily limit would use ${share}% of the $${(+t.loss).toLocaleString("en-US")} maximum loss.`;
+  $("gsay").textContent = `The $300 daily limit is ${share}% of the $${(+t.loss).toLocaleString("en-US")} maximum loss. One trade can still take the day past $300.`;
 };
 size.addEventListener("input", packages);
 tickets.forEach((el, i) => el.addEventListener("click", () => { size.value = i; packages(); }));
