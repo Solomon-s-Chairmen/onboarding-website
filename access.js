@@ -42,7 +42,6 @@ const load = async () => {
   if (access.status === "none") return show("ask");
   if (access.status === "pending") return show("pending", access, 1);
   if (access.status === "declined") return show("declined", {}, 1);
-  if (!access.ready) return show("soon", {}, 2);
   if (!access.open) {
     const [next] = access.agreements, left = access.agreements.length;
     return show("agree", { ...next, count: left > 1 ? `${left} agreements left` : "Last agreement" }, 2);
@@ -112,6 +111,6 @@ view.addEventListener("click", e => { const button = e.target.closest("[data-do]
 $("out").addEventListener("click", async () => { await botty.signOut(); $("admin")?.remove(); show("enter"); });
 
 // Someone waiting sees the answer as soon as they come back to this tab.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && ["pending", "soon"].includes(current)) load(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && current === "pending") load(); });
 load();
 }

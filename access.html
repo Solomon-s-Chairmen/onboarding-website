@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width">
 <title>Botty access and setup</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="frame">
@@ -40,8 +40,6 @@
 
 <template id="declined"><section class="card"><h1>You don’t have access</h1><p>Your request wasn’t approved, or your access has ended. If you think that’s a mistake, contact the person who invited you.</p></section></template>
 
-<template id="soon"><section class="card"><h1>You’re approved</h1><p>The agreements aren’t ready yet. Once they are, you can read and accept them here, and then setup opens.</p><button type="button" class="btn ghost" data-do="reload">Check again</button></section></template>
-
 <template id="agree"><section class="card wide"><p class="mono" data-text="count"></p><h1 data-text="title"></h1><div class="paper" data-text="body" tabindex="0" role="region" aria-label="Agreement text"></div>
 <form data-form="agree"><label>Type your full name to sign<input name="name" autocomplete="name" maxlength="100" required></label><label class="tick"><input type="checkbox" required><span>I’ve read this and I agree to it.</span></label><p class="say" role="alert"></p><button class="btn">Agree and continue</button></form></section></template>
 
@@ -50,11 +48,11 @@
 <section class="phone"><p><b>Setup happens on your Mac.</b> Send yourself this page and open it there.</p><button type="button" class="btn ghost" data-do="share">Send link to my Mac</button></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
 
-<script src="config.js?v=3"></script>
-<script src="api.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="api.js?v=4"></script>
 <script src="three.min.js" defer></script>
-<script src="visuals.js?v=3" defer></script>
-<script src="guide.js?v=3" defer></script>
-<script src="access.js?v=3" defer></script>
+<script src="visuals.js?v=4" defer></script>
+<script src="guide.js?v=4" defer></script>
+<script src="access.js?v=4" defer></script>
 </body>
 </html>
