@@ -116,7 +116,7 @@ const loadPapers = async () => {
 };
 
 const loadFiles = async () => {
-  const [release, guide] = await Promise.all([botty.read("release.json").then(JSON.parse).catch(() => null), botty.read("guide.html").catch(() => null)]);
+  const [release, guide] = await Promise.all([botty.read("release.json").then(JSON.parse).catch(() => null), botty.call("guide_text").catch(() => null)]);
   $("release").textContent = release ? `Now offering version ${release.version} (${release.file}).` : "Nothing uploaded yet.";
   $("guided").textContent = guide ? "A guide is uploaded." : "Nothing uploaded yet.";
 };
@@ -130,8 +130,9 @@ const uploads = {
     await botty.save("release.json", new Blob([JSON.stringify({ version, file: file.name, sha256 })]), "application/json");
   },
   guide: async file => {
-    if (!(await file.text()).includes('id="step1"')) throw new Error("This doesn’t look like Botty’s guide.html.");
-    await botty.save("guide.html", file, "text/html");
+    const text = await file.text();
+    if (!text.includes('id="step1"')) throw new Error("This doesn’t look like Botty’s guide.html.");
+    await botty.call("save_guide", { p_body: text });
   }
 };
 

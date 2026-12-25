@@ -14,21 +14,8 @@ const show = (name, words = {}, step = 0) => {
   });
   $("who").textContent = botty.email || "";
   $("out").hidden = !botty.email;
-  copyButtons();
+  addCopyButtons(view);
 };
-
-// The guide adds its own copy buttons, so only these two boxes need one here.
-const copyButtons = () => view.querySelectorAll(".code").forEach(box => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = "Copy";
-  button.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(box.querySelector("code").textContent); button.textContent = "Copied"; }
-    catch { getSelection().selectAllChildren(box.querySelector("code")); button.textContent = "Selected"; }
-    setTimeout(() => { button.textContent = "Copy"; }, 2000);
-  });
-  box.querySelector("p").append(button);
-});
 
 const load = async () => {
   if (!botty.ready) return show("closed");
@@ -48,36 +35,11 @@ const load = async () => {
   }
   show("open", { license: access.license_key, moved: moved() }, 3);
   view.querySelector("[data-do=move]").hidden = access.switch_requested;
-  await loadGuide();
+  await openGuide($("guide"));
 };
 
 const moved = () => access.switch_requested ? "We have your request. Come back here to see when your key is ready."
   : access.switched_at ? `Your key was last released on ${new Date(access.switched_at).toLocaleDateString()}. You can connect on your new Mac.` : "";
-
-const loadGuide = async () => {
-  const box = $("guide");
-  let guide, release;
-  try { guide = await botty.read("guide.html"); }
-  catch (error) {
-    box.innerHTML = `<p class="wait"></p>`;
-    box.firstChild.textContent = error.status >= 400 && error.status < 500 ? "The setup guide isn’t ready yet. Check back soon." : error.message;
-    return;
-  }
-  try { release = JSON.parse(await botty.read("release.json")); } catch {}
-  box.innerHTML = guide; // Only admins can upload this file.
-  document.documentElement.classList.add("js");
-  if (release) box.querySelectorAll("[data-release]").forEach(el => { el.textContent = release[el.dataset.release]; });
-  const button = $("download"), status = $("release");
-  if (!release) { button.disabled = true; status.textContent = "The download isn’t ready yet. Check back soon."; }
-  button.addEventListener("click", async () => {
-    button.disabled = true;
-    try { location.href = await botty.link(release.file); }
-    catch (error) { status.textContent = error.message; }
-    button.disabled = false;
-  });
-  startGuide();
-  if (window.THREE) startVisuals();
-};
 
 const forms = {
   join: f => botty.signUp(f.email.value.trim(), f.password.value),

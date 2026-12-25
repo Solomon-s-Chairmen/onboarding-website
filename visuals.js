@@ -67,7 +67,9 @@ function start() {
   const w = Math.ceil(CW * scale), h = Math.ceil(CH * scale);
   const small = document.createElement("canvas"), read = small.getContext("2d", { willReadFrequently: true });
 
-  const views = [...document.querySelectorAll("canvas[data-ascii]")].map(canvas => {
+  const canvases = [...document.querySelectorAll("canvas[data-ascii]:not([data-drawn])")];
+  canvases.forEach(c => { c.dataset.drawn = ""; }); // The guide can arrive after the first pictures.
+  const views = canvases.map(canvas => {
     const scene = new THREE.Scene(), model = models[canvas.dataset.ascii]();
     const sun = new THREE.DirectionalLight(0xffffff, 1.05);
     sun.position.set(-4, 5, 7);
@@ -119,7 +121,7 @@ function start() {
   }
 
   const all = () => views.forEach(v => { if (!v.live || still) draw(v, 0); });
-  document.querySelectorAll("canvas[data-ascii]").forEach(c => new ResizeObserver(() => { const v = views.find(v => v.canvas === c); if (!v.live || still) draw(v, 0); }).observe(c));
+  canvases.forEach(c => new ResizeObserver(() => { const v = views.find(v => v.canvas === c); if (!v.live || still) draw(v, 0); }).observe(c));
   all();
   views.filter(v => v.live).forEach(v => draw(v, 0));
   if (still) return;
