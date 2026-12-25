@@ -50,13 +50,14 @@ const loadRequests = async () => {
     const done = papers.filter(p => mine.some(s => s.agreement_id === p.id && s.version === p.version)).length;
     const part = copy("request", {
       name: r.name, email: r.email, state: STATES[r.status], asked: day(r.created_at), note: r.note || "None",
-      signed: `${done} of ${papers.length} current ones accepted` + mine.map(s => `\n${s.title}, version ${s.version}, signed “${s.signed_name}” on ${day(s.accepted_at)}`).join("")
+      signed: (!papers.length ? "None published yet" : done === papers.length ? "All accepted" : `${done} of ${papers.length} accepted`) + mine.map(s => `\n${s.title}, version ${s.version}, signed “${s.signed_name}” on ${day(s.accepted_at)}`).join("")
     });
-    const item = part.firstElementChild, form = item.querySelector("form"), [yes, no] = form.querySelectorAll("button");
+    const item = part.firstElementChild, form = item.querySelector("form"), [yes, no] = form.querySelectorAll(".acts button");
     item.dataset.state = r.status;
     // Emails aren't verified, so access needs the code only the requester can see.
     const code = r.user_id.slice(0, 6).toUpperCase();
-    form.querySelector("[data-code]").hidden = r.status === "approved";
+    const checked = r.status === "approved" || Boolean(r.license_key);
+    form.querySelector("[data-code]").hidden = checked;
     if (r.status === "approved") { yes.hidden = true; no.textContent = "Remove access"; form.querySelector(".keys").textContent = "License key: " + r.license_key; }
     if (r.status === "declined") { yes.textContent = "Give access"; no.hidden = true; if (r.license_key) form.querySelector(".keys").textContent = "Giving access turns their old license key back on."; }
     item.querySelector(".move").hidden = !r.switch_requested_at;
@@ -64,11 +65,19 @@ const loadRequests = async () => {
     form.addEventListener("submit", e => {
       e.preventDefault();
       const status = e.submitter?.value || "approved";
-      if (status === "approved" && r.status !== "approved" && form.elements.code.value.trim().toUpperCase() !== code) {
-        form.querySelector(".say").textContent = "That code doesn’t match this request. Someone else may have used this email, so don’t approve it.";
+      if (status === "approved" && !checked && form.elements.code.value.trim().toUpperCase() !== code) {
+        form.querySelector(".say").textContent = !form.elements.code.value.trim() ? "Type the code from their access page first." : "That code doesn’t match this request. Someone else may have used this email, so don’t approve it.";
         return;
       }
       act(form, () => botty.call("review_request", { p_user: r.user_id, p_status: status }));
+    });
+    const reset = item.querySelector(".reset"), told = reset.querySelector("p");
+    reset.querySelector("button").addEventListener("click", async e => {
+      e.target.disabled = true;
+      told.hidden = false;
+      try { told.textContent = `Give them this reset code: ${await botty.call("issue_password_reset", { p_user: r.user_id })}. On the sign-in page they choose “Set a new one” and type it. It works once, for 24 hours. Make sure you’re really talking to them first.`; }
+      catch (error) { told.textContent = error.message; }
+      e.target.disabled = false;
     });
     // Ask once more before closing someone's access.
     no.addEventListener("click", e => {
@@ -143,7 +152,7 @@ view.addEventListener("submit", async e => {
   const button = form.querySelector("button"), say = form.querySelector(".say");
   button.disabled = true; say.classList.remove("good"); say.textContent = kind === "enter" ? "" : "Uploading. Keep this page open.";
   try {
-    if (kind === "enter") { await botty.adminSignIn(form.elements.email.value.trim(), form.elements.password.value); return await load(); }
+    if (kind === "enter") { await botty.signIn(form.elements.email.value.trim(), form.elements.password.value, true); return await load(); }
     await uploads[kind](form.elements.file.files[0]);
     form.reset();
     done(say, "Uploaded.");
@@ -155,6 +164,7 @@ view.addEventListener("click", e => {
   const tab = e.target.closest("[data-tab]");
   if (tab) pick(tab.dataset.tab);
   if (e.target.closest("[data-do=reload]")) load();
+  if (e.target.closest("[data-do=refresh]")) loadRequests().catch(error => { $("total").textContent = error.message; });
 });
 $("out").addEventListener("click", async () => { await botty.signOut(); show("enter"); });
 load();

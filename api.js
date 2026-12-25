@@ -18,7 +18,7 @@ const botty = (() => {
 
   const keep = next => {
     session = next && { access: next.access_token, refresh: next.refresh_token, email: next.user.app_metadata?.customer_email || next.user.email, ends: Date.now() + next.expires_in * 1000 };
-    try { session ? localStorage.setItem(STORE, JSON.stringify(session)) : localStorage.removeItem(STORE); } catch {}
+    try { if (session) localStorage.setItem("botty-known", 1); session ? localStorage.setItem(STORE, JSON.stringify(session)) : localStorage.removeItem(STORE); } catch {}
   };
 
   const send = async (path, { method = "POST", body, headers = {}, signedIn = true } = {}) => {
@@ -69,13 +69,26 @@ const botty = (() => {
 
   return {
     ready: Boolean(url && key),
+    get known() { try { return Boolean(localStorage.getItem("botty-known")); } catch { return false; } },
     get email() { return session && session.email; },
     signUp: async (email, password) => {
       await send("/functions/v1/customer-signup", { body: { email, password }, signedIn: false });
       await enter(await alias(email), password);
     },
-    signIn: async (email, password) => enter(await alias(email), password),
-    adminSignIn: enter,
+    // Customers and the team share these pages, and only the team signs in with a
+    // real address. Try the likelier one first, then the other.
+    signIn: async (email, password, team = false) => {
+      const ways = [await alias(email), email];
+      if (team) ways.reverse();
+      try { await enter(ways[0], password); }
+      catch (error) { if (error.status !== 400) throw error; await enter(ways[1], password); }
+    },
+    resetPassword: async (email, code, password) => {
+      const answer = await (await send("/rest/v1/rpc/reset_password", { body: { p_email: email, p_code: code, p_password: password }, signedIn: false })).json();
+      if (answer === "weak") throw new Error(say.weak_password);
+      if (answer !== "ok") throw new Error("That email and code don’t match, or the code has expired. Check both, or ask for a new code.");
+      await enter(await alias(email), password);
+    },
     signOut: async () => {
       try { await send("/auth/v1/logout?scope=local"); } catch {}
       keep(null);

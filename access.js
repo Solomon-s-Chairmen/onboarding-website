@@ -19,45 +19,60 @@ const show = (name, words = {}, step = 0) => {
 
 const load = async () => {
   if (!botty.ready) return show("closed");
-  if (!botty.email) return show(location.hash ? "enter" : "join");
+  // A link to a step, or an earlier sign-in here, means they have an account.
+  if (!botty.email) return show(location.hash || botty.known ? "enter" : "join");
   try { access = await botty.call("my_access"); }
   catch (error) { return botty.email ? show("failed", { problem: error.message }) : show("enter"); }
   if (access.admin && !$("admin")) {
     const link = Object.assign(document.createElement("a"), { id: "admin", href: "admin.html", className: "btn ghost", textContent: "Admin page" });
     $("out").before(link);
   }
-  if (access.status === "none") return show("ask");
+  if (access.status === "none") return show("ask", { email: botty.email });
   if (access.status === "pending") return show("pending", access, 1);
-  if (access.status === "declined") return show("declined", {}, 1);
+  if (access.status === "declined") return show(access.ended ? "ended" : "declined", { code: access.code }, 1);
   if (!access.open) {
     const [next] = access.agreements, left = access.agreements.length;
-    return show("agree", { ...next, count: left > 1 ? `${left} agreements left` : "Last agreement" }, 2);
+    return show("agree", { ...next, count: `${left} agreement${left > 1 ? "s" : ""} to accept`,
+      why: access.signed ? "This agreement is new or has changed. Accept it to open your setup again." : "You’re approved. Read and accept this to open your setup." }, 2);
   }
   show("open", { license: access.license_key, moved: moved() }, 3);
   view.querySelector("[data-do=move]").hidden = access.switch_requested;
+  // Someone waiting on a move, or just moved, sees the answer without looking for it.
+  const lately = access.switched_at && Date.now() - new Date(access.switched_at) < 7 * 864e5;
+  $("move").open = location.hash === "#move" || access.switch_requested || Boolean(lately);
   await openGuide($("guide"));
 };
 
 const moved = () => access.switch_requested ? "We have your request. Come back here to see when your key is ready."
-  : access.switched_at ? `Your key was last released on ${new Date(access.switched_at).toLocaleDateString()}. You can connect on your new Mac.` : "";
+  : access.switched_at ? `Your key was released from your old Mac on ${new Date(access.switched_at).toLocaleDateString()}. You can now connect on your new one.` : "";
 
 const forms = {
   join: f => botty.signUp(f.email.value.trim(), f.password.value),
   enter: f => botty.signIn(f.email.value.trim(), f.password.value),
-  ask: f => botty.call("request_access", { p_name: f.name.value, p_note: f.note.value }),
+  ask: f => botty.call("request_access", { p_name: f.name.value, p_note: `${f.note.value.trim()}\nTopstep account: ${f.size.value}` }),
+  forgot: f => botty.resetPassword(f.email.value.trim(), f.code.value.trim(), f.password.value),
   agree: f => botty.call("accept_agreement", { p_id: access.agreements[0].id, p_version: access.agreements[0].version, p_name: f.name.value })
 };
 view.addEventListener("submit", async e => {
   e.preventDefault();
   const form = e.target, button = form.querySelector("button"), say = form.querySelector(".say");
   button.disabled = true; say.textContent = "";
-  try { await forms[form.dataset.form](form.elements); await load(); scrollTo(0, 0); }
+  try { await forms[form.dataset.form](form.elements); if (!["#help", "#move"].includes(location.hash)) scrollTo(0, 0); await load(); }
   catch (error) { say.textContent = error.message; button.disabled = false; }
 });
 
+// Keeps the email they typed when they change between these forms.
+const swap = name => {
+  const typed = view.querySelector("[name=email]")?.value || "";
+  show(name);
+  view.querySelector("[name=email]").value = typed;
+};
+
 const actions = {
-  join: () => show("join"),
-  enter: () => show("enter"),
+  join: () => swap("join"),
+  enter: () => swap("enter"),
+  forgot: () => swap("forgot"),
+  restart: async () => { await botty.signOut(); show("join"); },
   reload: load,
   move: async button => {
     try { await botty.call("request_mac_switch"); access.switch_requested = true; button.hidden = true; view.querySelector("[data-text=moved]").textContent = moved(); }

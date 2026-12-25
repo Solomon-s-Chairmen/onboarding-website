@@ -10,16 +10,16 @@
 <meta property="og:description" content="Botty is a Mac app that trades Micro Nasdaq-100 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:image" content="https://solomon-s-chairmen.github.io/onboarding-website/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="frame">
 <header class="top"><a class="logo" href="#top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3v18M17 2v17" stroke="currentColor" stroke-width="2"/><path d="M4 9h6v8H4zM14 5h6v9h-6z" fill="currentColor"/></svg>Botty</a>
-<nav aria-label="Main"><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html">Sign in</a></nav>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html#signin">Sign in</a></nav>
 <div class="right"><a class="btn" href="access.html">Request access</a>
-<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg></summary><div><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html">Sign in</a></div></details></div></header>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg></summary><div><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html#signin">Sign in</a></div></details></div></header>
 
 <main id="top">
 <section class="split hero"><div class="copy"><p class="chip"><b>For Mac</b> Trades through TopstepX</p>
@@ -59,7 +59,7 @@
 <p><i>8</i><b>First session</b></p>
 </div><div class="lock"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor"/></svg>
 <h3>Locked until you’re approved</h3><ol><li>Create an account and request access.</li><li>We review your request.</li><li>Read and accept the agreements.</li><li>Get your license key, the download and the guide.</li></ol>
-<div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a><a class="btn ghost" href="access.html">I already have access</a></div></div></div></section>
+<div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a><a class="btn ghost" href="access.html#signin">I already have an account</a></div></div></div></section>
 
 <section id="trade"><div class="head"><div><p class="mono">Inside a trade</p><h2>What Botty does, stage by stage.</h2></div><p>Pick a stage to see it on the chart.</p></div>
 <div class="chart"><svg id="chart" role="img" aria-label="Illustrated price candles with one stage of a trade highlighted"></svg><p class="mono">Illustration, not real prices or results</p></div>
@@ -112,19 +112,19 @@
 <div><h3>Can I use it on two Macs?</h3><p>A license key works on one Mac at a time. If you get a new Mac, you can ask to move your key from your setup page.</p></div>
 </div></section>
 
-<section class="split end"><div class="copy"><h2>Ready to put <em>Botty to work?</em></h2><p>Ask for access and we’ll review your request.</p><div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a></div></div>
+<section class="split end"><div class="copy"><h2>Ready to put <em>Botty to work?</em></h2><p id="last">Ask for access and we’ll review your request.</p><div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a></div></div>
 <div class="art"><canvas data-ascii="laptop" data-live role="img" aria-label="A turning 3D laptop with price candles, drawn in text characters"></canvas></div></section>
 </main>
 <footer><div class="foot"><p><b>Botty</b><br>Made by AC Capital.</p><p><a href="access.html">Request access</a><a href="#packages">Packages</a></p><p><a href="#safety">Risk and safety</a><a href="#help">Questions</a></p><p>Not affiliated with or endorsed by Topstep or ProjectX.</p></div><canvas id="word" aria-hidden="true"></canvas></footer>
 </div>
 <template id="mine"><section class="keycard"><div><p class="mono">You have access</p><h2>Your license key</h2><p>You’ll paste it into Botty in step 6. It’s only for you, so don’t share it.</p></div>
-<div><div class="code"><p class="mono">License key</p><pre><code></code></pre></div><p>Your key works on one Mac at a time. <a href="access.html">Move to a new Mac</a></p></div></section>
+<div><div class="code"><p class="mono">License key</p><pre><code></code></pre></div><p>Your key works on one Mac at a time. <a href="access.html#move">Move to a new Mac</a></p></div></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
-<script src="config.js?v=6"></script>
-<script src="api.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="api.js?v=7"></script>
 <script src="three.min.js"></script>
-<script src="visuals.js?v=6"></script>
-<script src="guide.js?v=6"></script>
-<script src="page.js?v=6"></script>
+<script src="visuals.js?v=7"></script>
+<script src="guide.js?v=7"></script>
+<script src="page.js?v=7"></script>
 </body>
 </html>

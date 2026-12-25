@@ -40,21 +40,23 @@ const welcome = async () => {
   try { access = await botty.call("my_access"); } catch { return; }
   const box = document.querySelector(".locked"), section = $("setup");
   const relabel = text => all('a.btn[href="access.html"]:not(.ghost)').forEach(a => { a.textContent = text; });
-  document.querySelector("nav a[href='access.html']").textContent = "My access";
+  all("a[href='access.html#signin']:not(.btn)").forEach(a => { a.href = "access.html"; a.textContent = "My access"; });
   if (access.open) {
     all('a.btn[href="access.html"]').forEach(a => { a.href = "#setup"; a.textContent = "Open setup"; });
     const mine = $("mine").content.cloneNode(true);
     mine.querySelector("code").textContent = access.license_key;
     addCopyButtons(mine);
     section.replaceWith(mine);
+    $("last").textContent = "Pick up where you left off in the setup steps.";
+    document.querySelector(".foot a[href='access.html']").textContent = "My access";
     $("help").remove(); // The guide brings its own help section.
     await openGuide($("guide"));
     return;
   }
   const [title, text, button] = {
     pending: ["We have your request", "Setup opens here once we approve it.", "See your request"],
-    approved: ["You’re approved", "Read and accept the agreements to open setup.", "Read the agreements"],
-    declined: ["You don’t have access", "Your request wasn’t approved, or your access has ended.", "See details"]
+    approved: [access.signed ? "There’s an agreement to accept" : "You’re approved", "Read and accept the agreements to open setup.", "Read the agreements"],
+    declined: [access.ended ? "Your access has ended" : "Your request wasn’t approved", "Your access page says what you can do.", "See details"]
   }[access.status] || [];
   if (!title) return;
   relabel(button);

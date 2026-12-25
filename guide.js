@@ -27,7 +27,7 @@ window.openGuide = async box => {
   document.documentElement.classList.add("js");
   if (release) box.querySelectorAll("[data-release]").forEach(el => { el.textContent = release[el.dataset.release]; });
   const button = box.querySelector("#download"), status = box.querySelector("#release");
-  if (!release) { button.disabled = true; status.textContent = "The download isn’t ready yet. Check back soon."; }
+  if (!release) { button.disabled = true; status.textContent = "The download isn’t ready yet. You can finish steps 1 to 3 while you wait."; box.querySelector("#genuine").hidden = true; }
   button.addEventListener("click", async () => {
     button.disabled = true;
     try { location.href = await botty.link(release.file); }
