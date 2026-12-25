@@ -14,7 +14,10 @@ const pick = (n, focus) => {
 };
 let saved = 0;
 try { saved = +localStorage.getItem("botty-step") || 0; } catch {}
-pick(saved < steps.length ? saved : 0);
+// A link ending in #step4 opens that step.
+const linked = steps.findIndex(s => "#" + s.id === location.hash);
+pick(linked >= 0 ? linked : saved < steps.length ? saved : 0);
+if (linked >= 0) steps[linked].scrollIntoView();
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => pick(i));
   t.addEventListener("keydown", e => {
