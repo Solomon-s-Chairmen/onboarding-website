@@ -1,5 +1,45 @@
-// Runs the setup guide after access.js has loaded it into the page.
-window.startGuide = () => {
+// Loads the setup guide into a page for someone with access, then runs it.
+window.addCopyButtons = root => root.querySelectorAll(".code").forEach(box => {
+  const button = document.createElement("button"), text = box.querySelector("code");
+  button.type = "button";
+  button.textContent = "Copy";
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(text);
+      button.textContent = "Selected";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 2000);
+  });
+  box.querySelector("p").append(button);
+});
+
+window.openGuide = async box => {
+  let guide, release;
+  const wait = text => { box.innerHTML = `<p class="wait"></p>`; box.firstChild.textContent = text; };
+  try { guide = await botty.call("guide_text"); }
+  catch (error) { return wait(error.message); }
+  if (!guide) return wait("The setup guide isn’t ready yet. Check back soon.");
+  try { release = JSON.parse(await botty.read("release.json")); } catch {}
+  box.innerHTML = guide; // Only admins can save this text.
+  document.documentElement.classList.add("js");
+  if (release) box.querySelectorAll("[data-release]").forEach(el => { el.textContent = release[el.dataset.release]; });
+  const button = box.querySelector("#download"), status = box.querySelector("#release");
+  if (!release) { button.disabled = true; status.textContent = "The download isn’t ready yet. Check back soon."; }
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try { location.href = await botty.link(release.file); }
+    catch (error) { status.textContent = error.message; }
+    button.disabled = false;
+  });
+  startGuide();
+  addCopyButtons(box);
+  if (window.THREE) startVisuals();
+};
+
+const startGuide = () => {
 const $ = id => document.getElementById(id);
 const all = s => [...document.querySelectorAll(s)];
 
@@ -26,22 +66,4 @@ tabs.forEach((t, i) => {
   });
 });
 all(".next").forEach(b => b.addEventListener("click", () => { pick(b.dataset.to - 1, true); $("setup").querySelector(".guide").scrollIntoView(); }));
-
-// Copy buttons for paths, settings and commands.
-all("#guide .code").forEach(box => {
-  const button = document.createElement("button"), text = box.querySelector("code");
-  button.type = "button";
-  button.textContent = "Copy";
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(text.textContent);
-      button.textContent = "Copied";
-    } catch {
-      getSelection().selectAllChildren(text);
-      button.textContent = "Selected";
-    }
-    setTimeout(() => { button.textContent = "Copy"; }, 2000);
-  });
-  box.querySelector("p").append(button);
-});
 };

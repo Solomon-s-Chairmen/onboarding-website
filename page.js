@@ -32,8 +32,8 @@ all(".toggle button").forEach(b => b.addEventListener("click", () => {
 }));
 packages();
 
-// Someone already signed in sees where they are instead of the lock. This only
-// changes the words: the server decides what the access page can open.
+// Someone already signed in sees where they are instead of the lock. The
+// server decides what they can open, so this only asks for it.
 const welcome = async () => {
   if (!botty.ready || !botty.email) return;
   let access;
@@ -42,19 +42,13 @@ const welcome = async () => {
   const relabel = text => all('a.btn[href="access.html"]:not(.ghost)').forEach(a => { a.textContent = text; });
   document.querySelector("nav a[href='access.html']").textContent = "My access";
   if (access.open) {
-    relabel("Open setup");
-    section.querySelector("h2").textContent = "Your setup is open.";
-    section.querySelector(".head > p").textContent = "Your license key, the download and the guide are on your access page. Pick a step to go there.";
-    box.classList.add("opened");
-    box.querySelector(".lock").remove();
-    const steps = box.querySelector(".tabs");
-    steps.removeAttribute("aria-hidden");
-    steps.querySelectorAll("p").forEach((p, i) => {
-      const link = document.createElement("a");
-      link.href = `access.html#step${i + 1}`;
-      link.append(...p.childNodes);
-      p.replaceWith(link);
-    });
+    all('a.btn[href="access.html"]').forEach(a => { a.href = "#setup"; a.textContent = "Open setup"; });
+    const mine = $("mine").content.cloneNode(true);
+    mine.querySelector("code").textContent = access.license_key;
+    addCopyButtons(mine);
+    section.replaceWith(mine);
+    $("help").remove(); // The guide brings its own help section.
+    await openGuide($("guide"));
     return;
   }
   const [title, text, button] = {
