@@ -13,6 +13,8 @@ The public website for Botty. It's plain HTML, CSS and JavaScript, with no build
 | `visuals.js` | The 3D models drawn as text characters |
 | `three.min.js` | three.js, the 3D library (license in `three.LICENSE.txt`) |
 
+When you change a script or `style.css`, raise the `?v=` number after its name in the three `.html` files, so browsers don't mix old and new files.
+
 The setup guide and the Mac app aren't here. They're in private storage that only approved customers can open. Installed copies of Botty read `version.json` to see if there's an update.
 
 This repository is public. Don't add keys, trading data, customers' details, the setup guide, the Mac app or bot code. The publishable key in `config.js` is the one exception, because it's meant to be public.
