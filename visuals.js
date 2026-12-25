@@ -38,7 +38,6 @@ const models = {
   },
   account: () => group(mesh(box(4, 2.6, .35), PALE), mesh(box(4.02, .5, .4), LIME, 0, .65), mesh(box(1.2, .3, .4), 0x222222, -1, -.6)),
   chat: () => group(mesh(box(4, 2.5, .5), LIME, 0, .5), turn(mesh(new THREE.ConeGeometry(.7, 1.3, 4), LIME, -1, -1.2), Math.PI, 0, 0), ...[-1.1, 0, 1.1].map(x => mesh(box(.5, .5, .2), 0x222222, x, .5, .3))),
-  file: () => group(mesh(box(2.9, 3.7, .35), PALE), ...[1.1, .35, -.4, -1.15].map((y, i) => mesh(box(i % 2 ? 1.4 : 2, .3, .2), i ? 0x222222 : LIME, i % 2 ? -.3 : 0, y, .22))),
   link: () => group(turn(mesh(ring(1.1, .3), LIME, -.85), .4, .3, 0), turn(mesh(ring(1.1, .3), PALE, .85), 1.7, .25, 0)),
   key: () => turn(group(mesh(ring(.85, .28), LIME, -1.4), turn(mesh(rod(.22, 3), LIME, .85), 0, 0, Math.PI / 2), mesh(box(.35, .8, .35), LIME, 1.5, -.5), mesh(box(.35, .6, .35), LIME, 2.1, -.4)), 0, 0, .35),
   download: () => group(mesh(box(3.6, .4, 2), PALE, 0, -1.6), mesh(box(.4, 1, 2), PALE, -1.6, -1.1), mesh(box(.4, 1, 2), PALE, 1.6, -1.1), mesh(box(.7, 1.5, .7), LIME, 0, 1.2), turn(mesh(new THREE.ConeGeometry(1.1, 1.1, 4), LIME, 0, 0), Math.PI, Math.PI / 4, 0)),
@@ -133,6 +132,10 @@ function start() {
   });
 }
 
-const font = document.fonts ? Promise.race([document.fonts.load('500 20px "JetBrains Mono"'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
-font.catch(() => {}).then(() => { try { start(); } catch (error) { console.warn("3D pictures unavailable", error); } });
+window.startVisuals = () => {
+  const font = document.fonts ? Promise.race([document.fonts.load('500 20px "JetBrains Mono"'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+  return font.catch(() => {}).then(() => { try { start(); } catch (error) { console.warn("3D pictures unavailable", error); } });
+};
+// The setup page has no pictures until its guide is unlocked.
+if (document.querySelector("canvas[data-ascii]")) startVisuals();
 }

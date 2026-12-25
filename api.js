@@ -1,0 +1,84 @@
+// A small client for the Supabase project in config.js. What each person can
+// see is decided there, by website-access/setup.sql, not by these pages.
+const botty = (() => {
+  const { url, key } = BOTTY_CONFIG, STORE = "botty-session";
+  const say = {
+    invalid_credentials: "That email and password don’t match.",
+    user_already_exists: "There’s already an account for this email. Sign in instead.",
+    email_exists: "There’s already an account for this email. Sign in instead.",
+    email_address_invalid: "Check the email address and try again.",
+    validation_failed: "Check the email address and try again.",
+    email_not_confirmed: "Open the link we emailed you, then sign in.",
+    over_request_rate_limit: "Too many tries. Wait a few minutes, then try again."
+  };
+  let session = null, renewing = null;
+  try { session = JSON.parse(localStorage.getItem(STORE)); } catch {}
+
+  const keep = next => {
+    session = next && { access: next.access_token, refresh: next.refresh_token, email: next.user.email, ends: Date.now() + next.expires_in * 1000 };
+    try { session ? localStorage.setItem(STORE, JSON.stringify(session)) : localStorage.removeItem(STORE); } catch {}
+  };
+
+  const send = async (path, { method = "POST", body, headers = {}, signedIn = true } = {}) => {
+    const all = { apikey: key, ...headers };
+    if (signedIn) all.Authorization = "Bearer " + await token();
+    const raw = body instanceof Blob;
+    if (body && !raw) all["Content-Type"] = "application/json";
+    let answer;
+    try {
+      answer = await fetch(url + path, { method, headers: all, body: raw ? body : body && JSON.stringify(body), cache: "no-store" });
+    } catch {
+      throw new Error("Couldn’t reach the server. Check your internet connection and try again.");
+    }
+    if (answer.ok) return answer;
+    const problem = await answer.json().catch(() => ({}));
+    if (answer.status === 401 && signedIn) keep(null);
+    const code = problem.error_code || problem.code;
+    const error = new Error(say[code] || (answer.status === 429 ? say.over_request_rate_limit : problem.msg || problem.message) || "Something went wrong. Try again.");
+    error.status = answer.status;
+    throw error;
+  };
+
+  // Tokens last an hour. Swap for a new one a minute before the end.
+  const token = async () => {
+    if (!session) throw new Error("Sign in again.");
+    if (session.ends - Date.now() < 60000) {
+      renewing = renewing || send("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: session.refresh }, signedIn: false })
+        .then(async answer => keep(await answer.json()))
+        .catch(error => { if (error.status >= 400 && error.status < 500 && error.status !== 429) { keep(null); throw new Error("Sign in again."); } throw error; })
+        .finally(() => { renewing = null; });
+      await renewing;
+    }
+    return session.access;
+  };
+
+  const enter = async (path, email, password) => {
+    const answer = await (await send(path, { body: { email, password }, signedIn: false })).json();
+    if (!answer.access_token) throw new Error(say.email_not_confirmed);
+    keep(answer);
+  };
+  const file = name => "customer/" + name.split("/").map(encodeURIComponent).join("/");
+
+  return {
+    ready: Boolean(url && key),
+    get email() { return session && session.email; },
+    signUp: (email, password) => enter("/auth/v1/signup", email, password),
+    signIn: (email, password) => enter("/auth/v1/token?grant_type=password", email, password),
+    signOut: async () => {
+      try { await send("/auth/v1/logout?scope=local"); } catch {}
+      keep(null);
+    },
+    call: async (name, values = {}) => {
+      const text = await (await send("/rest/v1/rpc/" + name, { body: values })).text();
+      return text ? JSON.parse(text) : null;
+    },
+    rows: async query => (await send("/rest/v1/" + query, { method: "GET" })).json(),
+    read: async name => (await send("/storage/v1/object/authenticated/" + file(name), { method: "GET" })).text(),
+    save: (name, blob, type) => send("/storage/v1/object/" + file(name), { body: blob, headers: { "x-upsert": "true", "Content-Type": type, "cache-control": "max-age=0" } }),
+    // A download link that works for two minutes.
+    link: async name => {
+      const { signedURL } = await (await send("/storage/v1/object/sign/" + file(name), { body: { expiresIn: 120 } })).json();
+      return `${url}/storage/v1${signedURL}&download=${encodeURIComponent(name)}`;
+    }
+  };
+})();

@@ -3,53 +3,15 @@ const $ = id => document.getElementById(id);
 const all = s => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Setup steps. Without this script every step simply shows in order.
-document.documentElement.classList.add("js");
-const tabs = all(".tabs button"), steps = all(".step");
-const pick = (n, focus) => {
-  tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; });
-  steps.forEach((s, i) => s.classList.toggle("on", i === n));
-  try { localStorage.setItem("botty-step", n); } catch {}
-  if (focus) tabs[n].focus();
-};
-let saved = 0;
-try { saved = +localStorage.getItem("botty-step") || 0; } catch {}
-// A link ending in #step4 opens that step.
-const linked = steps.findIndex(s => "#" + s.id === location.hash);
-pick(linked >= 0 ? linked : saved < steps.length ? saved : 0);
-if (linked >= 0) steps[linked].scrollIntoView();
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pick(i));
-  t.addEventListener("keydown", e => {
-    const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (move) { e.preventDefault(); pick((i + move + tabs.length) % tabs.length, true); }
-  });
-});
-all(".next").forEach(b => b.addEventListener("click", () => { pick(b.dataset.to - 1, true); $("setup").querySelector(".guide").scrollIntoView(); }));
-
-// Copy buttons for paths, settings and commands.
-all(".code").forEach(box => {
-  const button = document.createElement("button"), text = box.querySelector("code");
-  button.type = "button";
-  button.textContent = "Copy";
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(text.textContent);
-      button.textContent = "Copied";
-    } catch {
-      getSelection().selectAllChildren(text);
-      button.textContent = "Selected";
-    }
-    setTimeout(() => { button.textContent = "Copy"; }, 2000);
-  });
-  box.querySelector("p").append(button);
-});
+// The phone menu closes once a link is chosen.
+const menu = document.querySelector(".menu");
+menu.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
 
 // Packages.
 const tickets = all(".ticket"), size = $("size");
 let plan = "std";
 const packages = () => {
-  const n = +size.value, t = tickets[n].dataset, share = Math.round(300 / t.loss * 100);
+  const n = +size.value, t = tickets[n].dataset, share = Math.round(800 / t.loss * 100);
   size.style.setProperty("--at", n * 50 + "%");
   size.setAttribute("aria-valuetext", t.size);
   $("sizesay").textContent = $("gsize").textContent = t.size;
@@ -59,7 +21,7 @@ const packages = () => {
   });
   $("needle").style.strokeDasharray = share + " 100";
   $("gnum").textContent = share + "%";
-  $("gsay").textContent = `The $300 daily limit is ${share}% of the $${(+t.loss).toLocaleString("en-US")} maximum loss. One trade can still take the day past $300.`;
+  $("gsay").textContent = `About $800 is ${share}% of the $${(+t.loss).toLocaleString("en-US")} maximum loss. That’s $300 in closed losses plus one $500 trade. A fast market can make it more.`;
 };
 size.addEventListener("input", packages);
 tickets.forEach((el, i) => el.addEventListener("click", () => { size.value = i; packages(); }));

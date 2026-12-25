@@ -1,0 +1,161 @@
+// The admin page. Everything here is refused by the server unless the signed-in
+// account is in the admins table. Text from customers is only ever set as text.
+{
+const $ = id => document.getElementById(id);
+const view = $("view");
+const copy = (name, words = {}) => {
+  const part = $(name).content.cloneNode(true);
+  part.querySelectorAll("[data-text]").forEach(el => { el.textContent = words[el.dataset.text] ?? ""; });
+  return part;
+};
+const show = (name, words) => {
+  view.replaceChildren(copy(name, words));
+  $("who").textContent = botty.email || "";
+  $("out").hidden = !botty.email;
+};
+const day = time => new Date(time).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+
+const load = async () => {
+  if (!botty.ready) return show("closed");
+  if (!botty.email) return show("enter");
+  try {
+    if (!(await botty.call("my_access")).admin) return show("refused");
+    show("panel");
+    pick("requests");
+    await Promise.all([loadRequests(), loadPapers(), loadFiles()]);
+  } catch (error) { botty.email ? show("failed", { problem: error.message }) : show("enter"); }
+};
+
+const done = (say, text) => { say.classList.add("good"); say.textContent = text; };
+
+const pick = name => view.querySelectorAll("[data-tab]").forEach(tab => {
+  tab.setAttribute("aria-pressed", tab.dataset.tab === name);
+  $(tab.dataset.tab).hidden = tab.dataset.tab !== name;
+});
+
+const STATES = { pending: "Waiting", approved: "Approved", declined: "No access" };
+const loadRequests = async () => {
+  const [requests, signed, papers] = await Promise.all([
+    botty.rows("requests?select=*&order=created_at.desc"),
+    botty.rows("acceptances?select=user_id,agreement_id,title,version,signed_name,accepted_at&order=accepted_at"),
+    botty.rows("agreements?select=id,version&published=is.true")
+  ]);
+  // People who need something from an admin come first.
+  const needs = r => r.status === "pending" || Boolean(r.switch_requested_at);
+  requests.sort((a, b) => needs(b) - needs(a));
+  const waiting = requests.filter(needs).length;
+  $("total").textContent = !requests.length ? "No requests yet. New ones appear here." : waiting ? `${waiting} waiting for you, ${requests.length} in total.` : `Nothing waiting. ${requests.length} in total.`;
+  $("list").replaceChildren(...requests.map(r => {
+    const mine = signed.filter(s => s.user_id === r.user_id);
+    const done = papers.filter(p => mine.some(s => s.agreement_id === p.id && s.version === p.version)).length;
+    const part = copy("request", {
+      name: r.name, email: r.email, state: STATES[r.status], asked: day(r.created_at), note: r.note || "None",
+      signed: `${done} of ${papers.length} current ones accepted` + mine.map(s => `\n${s.title}, version ${s.version}, signed “${s.signed_name}” on ${day(s.accepted_at)}`).join("")
+    });
+    const item = part.firstElementChild, form = item.querySelector("form"), [yes, no] = form.querySelectorAll("button");
+    item.dataset.state = r.status;
+    form.elements.license.value = r.license_key || "";
+    // Emails aren't verified, so access needs the code only the requester can see.
+    const code = r.user_id.slice(0, 6).toUpperCase();
+    form.querySelector("[data-code]").hidden = r.status === "approved";
+    if (r.status === "approved") { yes.textContent = "Save key"; no.textContent = "Remove access"; }
+    if (r.status === "declined") { yes.textContent = "Give access"; no.hidden = true; }
+    item.querySelector(".move").hidden = !r.switch_requested_at;
+    item.querySelector("[data-do=moved]").addEventListener("click", () => act(form, () => botty.call("finish_mac_switch", { p_user: r.user_id })));
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const status = e.submitter?.value || "approved";
+      if (status === "approved" && r.status !== "approved" && form.elements.code.value.trim().toUpperCase() !== code) {
+        form.querySelector(".say").textContent = "That code doesn’t match this request. Someone else may have used this email, so don’t approve it.";
+        return;
+      }
+      act(form, () => botty.call("review_request", { p_user: r.user_id, p_status: status, p_license_key: form.elements.license.value }));
+    });
+    // Ask once more before closing someone's access.
+    no.addEventListener("click", e => {
+      if (r.status !== "approved" || no.dataset.sure) return;
+      e.preventDefault();
+      no.dataset.sure = 1;
+      no.textContent = "Yes, remove access";
+      form.querySelector(".say").textContent = "This closes the download and guide. Their key still works until you turn it off in your license system.";
+    });
+    return part;
+  }));
+};
+const act = async (form, work) => {
+  const say = form.querySelector(".say"), buttons = form.closest(".item").querySelectorAll("button");
+  buttons.forEach(b => { b.disabled = true; });
+  say.textContent = "";
+  try { await work(); await loadRequests(); }
+  catch (error) { say.textContent = error.message; buttons.forEach(b => { b.disabled = false; }); }
+};
+
+const loadPapers = async () => {
+  const papers = await botty.rows("agreements?select=*&order=position,id");
+  $("papers").replaceChildren(...papers.map(p => {
+    const part = copy("paper", { title: p.title, state: p.published ? `Published, version ${p.version}` : "Not published" }), form = part.firstElementChild;
+    form.elements.title.value = p.title;
+    form.elements.body.value = p.body;
+    form.elements.published.checked = p.published;
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = form.elements, button = form.querySelector("button"), say = form.querySelector(".say");
+      button.disabled = true; say.textContent = ""; say.classList.remove("good");
+      try {
+        await botty.call("save_agreement", { p_id: p.id, p_title: f.title.value, p_body: f.body.value, p_position: p.position, p_published: f.published.checked });
+        // Refresh only the saved one, so unsaved text in the others stays.
+        const [now] = await botty.rows(`agreements?select=*&id=eq.${encodeURIComponent(p.id)}`);
+        form.querySelector("h2").textContent = now.title;
+        form.querySelector(".state").textContent = now.published ? `Published, version ${now.version}` : "Not published";
+        done(say, "Saved.");
+        await loadRequests();
+      } catch (error) { say.textContent = error.message; }
+      button.disabled = false;
+    });
+    return part;
+  }));
+};
+
+const loadFiles = async () => {
+  const [release, guide] = await Promise.all([botty.read("release.json").then(JSON.parse).catch(() => null), botty.read("guide.html").catch(() => null)]);
+  $("release").textContent = release ? `Now offering version ${release.version} (${release.file}).` : "Nothing uploaded yet.";
+  $("guided").textContent = guide ? "A guide is uploaded." : "Nothing uploaded yet.";
+};
+const uploads = {
+  app: async file => {
+    const version = (file.name.match(/^Botty-(\d+\.\d+\.\d+)\.dmg$/) || [])[1];
+    if (!version) throw new Error("The file’s name must look like Botty-0.3.0.dmg.");
+    const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    const sha256 = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+    await botty.save(file.name, file, "application/x-apple-diskimage");
+    await botty.save("release.json", new Blob([JSON.stringify({ version, file: file.name, sha256 })]), "application/json");
+  },
+  guide: async file => {
+    if (!(await file.text()).includes('id="step1"')) throw new Error("This doesn’t look like Botty’s guide.html.");
+    await botty.save("guide.html", file, "text/html");
+  }
+};
+
+view.addEventListener("submit", async e => {
+  const form = e.target, kind = form.dataset.form;
+  if (!kind) return;
+  e.preventDefault();
+  const button = form.querySelector("button"), say = form.querySelector(".say");
+  button.disabled = true; say.classList.remove("good"); say.textContent = kind === "enter" ? "" : "Uploading. Keep this page open.";
+  try {
+    if (kind === "enter") { await botty.signIn(form.elements.email.value.trim(), form.elements.password.value); return await load(); }
+    await uploads[kind](form.elements.file.files[0]);
+    form.reset();
+    done(say, "Uploaded.");
+    await loadFiles();
+  } catch (error) { say.textContent = error.message; }
+  button.disabled = false;
+});
+view.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab) pick(tab.dataset.tab);
+  if (e.target.closest("[data-do=reload]")) load();
+});
+$("out").addEventListener("click", async () => { await botty.signOut(); show("enter"); });
+load();
+}
