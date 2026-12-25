@@ -54,12 +54,11 @@ const loadRequests = async () => {
     });
     const item = part.firstElementChild, form = item.querySelector("form"), [yes, no] = form.querySelectorAll("button");
     item.dataset.state = r.status;
-    form.elements.license.value = r.license_key || "";
     // Emails aren't verified, so access needs the code only the requester can see.
     const code = r.user_id.slice(0, 6).toUpperCase();
     form.querySelector("[data-code]").hidden = r.status === "approved";
-    if (r.status === "approved") { yes.textContent = "Save key"; no.textContent = "Remove access"; }
-    if (r.status === "declined") { yes.textContent = "Give access"; no.hidden = true; }
+    if (r.status === "approved") { yes.hidden = true; no.textContent = "Remove access"; form.querySelector(".keys").textContent = "License key: " + r.license_key; }
+    if (r.status === "declined") { yes.textContent = "Give access"; no.hidden = true; if (r.license_key) form.querySelector(".keys").textContent = "Giving access turns their old license key back on."; }
     item.querySelector(".move").hidden = !r.switch_requested_at;
     item.querySelector("[data-do=moved]").addEventListener("click", () => act(form, () => botty.call("finish_mac_switch", { p_user: r.user_id })));
     form.addEventListener("submit", e => {
@@ -69,7 +68,7 @@ const loadRequests = async () => {
         form.querySelector(".say").textContent = "That code doesn’t match this request. Someone else may have used this email, so don’t approve it.";
         return;
       }
-      act(form, () => botty.call("review_request", { p_user: r.user_id, p_status: status, p_license_key: form.elements.license.value }));
+      act(form, () => botty.call("review_request", { p_user: r.user_id, p_status: status }));
     });
     // Ask once more before closing someone's access.
     no.addEventListener("click", e => {
@@ -77,7 +76,7 @@ const loadRequests = async () => {
       e.preventDefault();
       no.dataset.sure = 1;
       no.textContent = "Yes, remove access";
-      form.querySelector(".say").textContent = "This closes the download and guide. Their key still works until you turn it off in your license system.";
+      form.querySelector(".say").textContent = "This closes the download and guide, and turns off their license key. A Botty that’s already running keeps going until it’s restarted.";
     });
     return part;
   }));
@@ -143,7 +142,7 @@ view.addEventListener("submit", async e => {
   const button = form.querySelector("button"), say = form.querySelector(".say");
   button.disabled = true; say.classList.remove("good"); say.textContent = kind === "enter" ? "" : "Uploading. Keep this page open.";
   try {
-    if (kind === "enter") { await botty.signIn(form.elements.email.value.trim(), form.elements.password.value); return await load(); }
+    if (kind === "enter") { await botty.adminSignIn(form.elements.email.value.trim(), form.elements.password.value); return await load(); }
     await uploads[kind](form.elements.file.files[0]);
     form.reset();
     done(say, "Uploaded.");

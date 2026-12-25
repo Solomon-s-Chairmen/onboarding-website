@@ -7,6 +7,8 @@ const botty = (() => {
     user_already_exists: "There’s already an account for this email. Sign in instead.",
     email_exists: "There’s already an account for this email. Sign in instead.",
     email_address_invalid: "Check the email address and try again.",
+    weak_password: "Use a longer password, at least 10 characters and at most 72.",
+    unexpected_failure: "Something went wrong on our side. Try again in a few minutes.",
     validation_failed: "Check the email address and try again.",
     email_not_confirmed: "Open the link we emailed you, then sign in.",
     over_request_rate_limit: "Too many tries. Wait a few minutes, then try again."
@@ -15,7 +17,7 @@ const botty = (() => {
   try { session = JSON.parse(localStorage.getItem(STORE)); } catch {}
 
   const keep = next => {
-    session = next && { access: next.access_token, refresh: next.refresh_token, email: next.user.email, ends: Date.now() + next.expires_in * 1000 };
+    session = next && { access: next.access_token, refresh: next.refresh_token, email: next.user.app_metadata?.customer_email || next.user.email, ends: Date.now() + next.expires_in * 1000 };
     try { session ? localStorage.setItem(STORE, JSON.stringify(session)) : localStorage.removeItem(STORE); } catch {}
   };
 
@@ -52,8 +54,14 @@ const botty = (() => {
     return session.access;
   };
 
-  const enter = async (path, email, password) => {
-    const answer = await (await send(path, { body: { email, password }, signedIn: false })).json();
+  // Customers sign in with an address made from a hash of theirs. The reason is
+  // in website-access/customer-signup/index.ts, which makes the same one.
+  const alias = async email => {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email.trim().toLowerCase()));
+    return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 40) + "@customer.invalid";
+  };
+  const enter = async (email, password) => {
+    const answer = await (await send("/auth/v1/token?grant_type=password", { body: { email, password }, signedIn: false })).json();
     if (!answer.access_token) throw new Error(say.email_not_confirmed);
     keep(answer);
   };
@@ -62,8 +70,12 @@ const botty = (() => {
   return {
     ready: Boolean(url && key),
     get email() { return session && session.email; },
-    signUp: (email, password) => enter("/auth/v1/signup", email, password),
-    signIn: (email, password) => enter("/auth/v1/token?grant_type=password", email, password),
+    signUp: async (email, password) => {
+      await send("/functions/v1/customer-signup", { body: { email, password }, signedIn: false });
+      await enter(await alias(email), password);
+    },
+    signIn: async (email, password) => enter(await alias(email), password),
+    adminSignIn: enter,
     signOut: async () => {
       try { await send("/auth/v1/logout?scope=local"); } catch {}
       keep(null);
