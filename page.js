@@ -32,6 +32,44 @@ all(".toggle button").forEach(b => b.addEventListener("click", () => {
 }));
 packages();
 
+// Someone already signed in sees where they are instead of the lock. This only
+// changes the words: the server decides what the access page can open.
+const welcome = async () => {
+  if (!botty.ready || !botty.email) return;
+  let access;
+  try { access = await botty.call("my_access"); } catch { return; }
+  const box = document.querySelector(".locked"), section = $("setup");
+  const relabel = text => all('a.btn[href="access.html"]:not(.ghost)').forEach(a => { a.textContent = text; });
+  document.querySelector("nav a[href='access.html']").textContent = "My access";
+  if (access.open) {
+    relabel("Open setup");
+    section.querySelector("h2").textContent = "Your setup is open.";
+    section.querySelector(".head > p").textContent = "Your license key, the download and the guide are on your access page. Pick a step to go there.";
+    box.classList.add("opened");
+    box.querySelector(".lock").remove();
+    const steps = box.querySelector(".tabs");
+    steps.removeAttribute("aria-hidden");
+    steps.querySelectorAll("p").forEach((p, i) => {
+      const link = document.createElement("a");
+      link.href = `access.html#step${i + 1}`;
+      link.append(...p.childNodes);
+      p.replaceWith(link);
+    });
+    return;
+  }
+  const [title, text, button] = {
+    pending: ["We have your request", "Setup opens here once we approve it.", "See your request"],
+    approved: ["You’re approved", "Read and accept the agreements to open setup.", "Read the agreements"],
+    declined: ["You don’t have access", "Your request wasn’t approved, or your access has ended.", "See details"]
+  }[access.status] || [];
+  if (!title) return;
+  relabel(button);
+  box.querySelector("h3").textContent = title;
+  box.querySelector("ol").replaceWith(Object.assign(document.createElement("p"), { textContent: text }));
+  box.querySelector(".ghost").remove();
+};
+welcome();
+
 // Inside a trade: made-up candles, with the chosen stage lit.
 const chart = $("chart"), COUNT = 54;
 let seed = 11, price = 50;
