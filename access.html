@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width">
 <title>Botty access and setup</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="frame">
@@ -23,36 +23,43 @@
 
 <template id="failed"><section class="card"><h1>This page didn’t load</h1><p data-text="problem"></p><button type="button" class="btn" data-do="reload">Try again</button></section></template>
 
-<template id="join"><section class="card"><h1>Request access</h1><p>First, create an account. You’ll use it to see our answer and to get your download.</p>
+<template id="join"><section class="card"><h1>Request access</h1><p>First, create an account. You’ll sign in with it to see our answer, and later to get Botty.</p>
 <form data-form="join"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="new-password" minlength="10" required><small>At least 10 characters. Don’t reuse your Topstep password.</small></label><p class="say" role="alert"></p><button class="btn">Create account</button></form>
 <p>Already have an account? <button type="button" class="text" data-do="enter">Sign in</button></p></section></template>
 
 <template id="enter"><section class="card"><h1>Sign in</h1>
 <form data-form="enter"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="say" role="alert"></p><button class="btn">Sign in</button></form>
-<p>New here? <button type="button" class="text" data-do="join">Create an account</button></p><p class="small">Forgot your password? Contact the person who invited you.</p></section></template>
+<p>New here? <button type="button" class="text" data-do="join">Create an account</button></p><p>Forgot your password? <button type="button" class="text" data-do="forgot">Set a new one</button></p></section></template>
 
-<template id="ask"><section class="card"><h1>Tell us who you are</h1><p>We review each request ourselves.</p>
-<form data-form="ask"><label>Full name<input name="name" autocomplete="name" maxlength="100" required></label><label>How do you know us, and which Topstep account size do you use?<textarea name="note" rows="4" maxlength="1000"></textarea><small>Don’t include passwords or API keys.</small></label><p class="say" role="alert"></p><button class="btn">Send request</button></form></section></template>
+<template id="forgot"><section class="card"><h1>Set a new password</h1><p>We don’t send emails yet, so you need a reset code from us. Ask the person you’ve been in touch with about Botty. The code works once, for 24 hours.</p>
+<form data-form="forgot"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Reset code<input name="code" autocomplete="off" maxlength="20" required></label><label>New password<input type="password" name="password" autocomplete="new-password" minlength="10" required><small>At least 10 characters.</small></label><p class="say" role="alert"></p><button class="btn">Save and sign in</button></form>
+<p><button type="button" class="text" data-do="enter">Back to sign in</button></p></section></template>
+
+<template id="ask"><section class="card"><h1>Tell us who you are</h1><p>We review each request ourselves. You’re signed in as <b data-text="email"></b>. If that’s misspelled, <button type="button" class="text" data-do="restart">start again with the right email</button>, because you’ll need it to sign in.</p>
+<form data-form="ask"><label>Full name<input name="name" autocomplete="name" maxlength="100" required></label><label>Who invited you, or how did you find us?<textarea name="note" rows="3" maxlength="900" required></textarea></label><label>Your Topstep account<select name="size" required><option value="">Choose one</option><option>50K</option><option>100K</option><option>150K</option><option>More than one</option><option>I don’t have one yet</option></select></label><p class="say" role="alert"></p><button class="btn">Send request</button></form></section></template>
 
 <template id="pending"><section class="card"><h1>We have your request</h1><p>We don’t send an email yet, so come back to this page and sign in to see our answer.</p>
-<div class="code"><p class="mono">Your request code</p><pre><code data-text="code"></code></pre></div><p>Give this code to the person who invited you. It lets them check that the request is really yours.</p>
+<div class="code"><p class="mono">Your request code</p><pre><code data-text="code"></code></pre></div><p>We’ll ask you for this code before we approve you, to check that the request is really yours. If someone invited you, send it to them now. It stays on this page if you need it later.</p>
 <h2>While you wait</h2><p>You’ll need a <a href="https://www.topstep.com">Topstep account</a>, a payment card for the $29 a month API plan, and a Mac with macOS 12 or later.</p><button type="button" class="btn ghost" data-do="reload">Check again</button></section></template>
 
-<template id="declined"><section class="card"><h1>You don’t have access</h1><p>Your request wasn’t approved, or your access has ended. If you think that’s a mistake, contact the person who invited you.</p></section></template>
+<template id="declined"><section class="card"><h1>Your request wasn’t approved</h1><p>If you think that’s a mistake, contact the person who invited you and give them this code.</p>
+<div class="code"><p class="mono">Your request code</p><pre><code data-text="code"></code></pre></div></section></template>
 
-<template id="agree"><section class="card wide"><p class="mono" data-text="count"></p><h1 data-text="title"></h1><div class="paper" data-text="body" tabindex="0" role="region" aria-label="Agreement text"></div>
+<template id="ended"><section class="card"><h1>Your access has ended</h1><p>Your license key is turned off, so Botty won’t start again. If it’s still running, press Stop, then check TopstepX for open positions and working orders.</p><p>If you think this is a mistake, contact the person who gave you access.</p></section></template>
+
+<template id="agree"><section class="card wide"><p class="mono" data-text="count"></p><p data-text="why"></p><h1 data-text="title"></h1><div class="paper" data-text="body" tabindex="0" role="region" aria-label="Agreement text"></div>
 <form data-form="agree"><label>Type your full name to sign<input name="name" autocomplete="name" maxlength="100" required></label><label class="tick"><input type="checkbox" required><span>I’ve read this and I agree to it.</span></label><p class="say" role="alert"></p><button class="btn">Agree and continue</button></form></section></template>
 
 <template id="open"><section class="keycard"><div><p class="mono">You have access</p><h1>Your license key</h1><p>You’ll paste it into Botty in step 6. It’s only for you, so don’t share it.</p></div>
-<div><div class="code"><p class="mono">License key</p><pre><code data-text="license"></code></pre></div><details><summary>Move to a new Mac</summary><p>Your key works on one Mac at a time. Stop Botty on the old Mac and check TopstepX for open trades before you ask.</p><p data-text="moved"></p><button type="button" class="btn ghost" data-do="move">Ask to move my key</button><p class="say" role="alert"></p></details></div></section>
+<div><div class="code"><p class="mono">License key</p><pre><code data-text="license"></code></pre></div><details id="move"><summary>Move to a new Mac</summary><p>Your key works on one Mac at a time. Stop Botty on the old Mac and check TopstepX for open trades. Then ask us to move your key. We do this by hand, so ask before the day you need it.</p><p data-text="moved"></p><button type="button" class="btn ghost" data-do="move">Ask to move my key</button><p class="say" role="alert"></p></details></div></section>
 <section class="phone"><p><b>Setup happens on your Mac.</b> Send yourself this page and open it there.</p><button type="button" class="btn ghost" data-do="share">Send link to my Mac</button></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
 
-<script src="config.js?v=6"></script>
-<script src="api.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="api.js?v=7"></script>
 <script src="three.min.js" defer></script>
-<script src="visuals.js?v=6" defer></script>
-<script src="guide.js?v=6" defer></script>
-<script src="access.js?v=6" defer></script>
+<script src="visuals.js?v=7" defer></script>
+<script src="guide.js?v=7" defer></script>
+<script src="access.js?v=7" defer></script>
 </body>
 </html>
