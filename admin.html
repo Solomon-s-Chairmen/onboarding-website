@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width">
 <title>Botty admin</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="frame">
@@ -23,7 +23,7 @@
 <template id="failed"><section class="card"><h1>This page didn’t load</h1><p data-text="problem"></p><button type="button" class="btn" data-do="reload">Try again</button></section></template>
 
 <template id="enter"><section class="card"><h1>Admin sign in</h1>
-<form data-form="enter"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="say" role="alert"></p><button class="btn">Sign in</button></form></section></template>
+<form data-form="enter"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><label class="tick"><input type="checkbox" data-show><span>Show password</span></label><p class="say" role="alert"></p><button class="btn">Sign in</button></form></section></template>
 
 <template id="pair"><section class="card"><h1>Add a sign-in code</h1><p>This page can approve customers and replace the app they download, so a password alone doesn’t open it. You’ll also type a code from your phone each time you sign in.</p>
 <p>In an authenticator app, such as Google Authenticator, 1Password or Apple Passwords, add a code and scan this.</p><img class="qr" id="qr" alt="Square code to scan with your authenticator app">
@@ -43,19 +43,19 @@
 <article class="item"><h2>Part B: Website and customer access</h2><p>Phases 9 and 10 are already done for this site.</p><dl><div><dt>9. Database</dt><dd>Create the tables, access rules and first admin.</dd></div><div><dt>10. Website</dt><dd>Test it on your computer, then publish.</dd></div><div><dt>11. Customers</dt><dd>Publish the agreements, upload the app and guide, then approve people under Requests.</dd></div></dl></article>
 <article class="item"><h2>Part C: Customer app</h2><p>Each time there’s a new version.</p><dl><div><dt>12. Build</dt><dd>Let GitHub build the download.</dd></div><div><dt>13. Release</dt><dd>Upload it under Setup files.</dd></div><div><dt>14. Try it</dt><dd>Install it on a Mac the way a customer would.</dd></div></dl></article></section>
 <section class="desk" id="files" hidden><h1>Setup files</h1><p>Only approved people who accepted the agreements can open these.</p>
-<form class="item" data-form="app"><h2>Mac app</h2><p id="release"></p><label>Botty .dmg file<input type="file" name="file" accept=".dmg" required><small>Keep the name it was built with, such as Botty-0.3.0.dmg. The version and safety code come from the file.</small></label><p class="say" role="alert"></p><button class="btn">Upload app</button></form>
+<form class="item" data-form="app"><h2>Mac app</h2><p id="release"></p><label>Botty .dmg file<input type="file" name="file" accept=".dmg" required><small>Keep the name it was built with, such as Botty-0.4.0.dmg. The version and safety code come from the file.</small></label><p class="say" role="alert"></p><button class="btn">Upload app</button></form>
 <form class="item" data-form="guide"><h2>Setup guide</h2><p id="guided"></p><label>guide.html<input type="file" name="file" accept=".html" required></label><p class="say" role="alert"></p><button class="btn">Upload guide</button></form></section></template>
 
 <template id="request"><article class="item"><header><div><h2 data-text="name"></h2><p data-text="email"></p></div><span class="state" data-text="state"></span></header>
 <dl><div><dt>Asked</dt><dd data-text="asked"></dd></div><div><dt>Message</dt><dd data-text="note"></dd></div><div><dt>Agreements</dt><dd data-text="signed"></dd></div></dl>
 <div class="move" hidden><p><b>Wants to move to a new Mac.</b> Releasing the old one lets their key connect on the next Mac.</p><button type="button" class="btn" data-do="moved">Release old Mac</button></div>
-<form><label data-code>Request code<input name="code" autocomplete="off" maxlength="6"><small>Type the code the person gave you.</small></label><p class="keys">Approving creates their license key, and their access page shows it. If you’ve published agreements, they accept those first.</p><p class="say" role="alert"></p><div class="reset"><button type="button" class="text" data-do="reset">They forgot their password</button><p hidden></p></div><div class="acts"><button class="btn" value="approved">Approve</button><button class="btn ghost" value="declined">Decline</button></div></form></article></template>
+<form><label data-code>Request code<input name="code" autocomplete="off" maxlength="6"><small>Type the code the person gave you.</small></label><p class="keys">Approving creates their license key, and their access page shows it. If you’ve published agreements, they accept those first.</p><p class="say" role="alert"></p><div class="reset"><button type="button" class="text" data-do="reset">They forgot their password</button><p hidden></p></div><div class="tell" hidden><button type="button" class="text">Copy a message for them</button><p></p></div><div class="acts"><button class="btn" value="approved">Approve</button><button class="btn ghost" value="declined">Decline</button></div></form></article></template>
 
 <template id="paper"><form class="item"><header><h2 data-text="title"></h2><span class="state" data-text="state"></span></header><label>Title<input name="title" maxlength="120" required></label><label>Full text<textarea name="body" rows="12" placeholder="Paste the agreement here"></textarea></label><label class="tick"><input type="checkbox" name="published"><span>Published</span></label><p class="say" role="alert"></p><button class="btn">Save</button></form></template>
 
-<script src="config.js?v=8"></script>
-<script src="api.js?v=8"></script>
-<script src="guide.js?v=8"></script>
-<script src="admin.js?v=8"></script>
+<script src="config.js?v=9"></script>
+<script src="api.js?v=9"></script>
+<script src="guide.js?v=9"></script>
+<script src="admin.js?v=9"></script>
 </body>
 </html>

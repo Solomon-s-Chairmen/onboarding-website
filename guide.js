@@ -16,6 +16,10 @@ window.addCopyButtons = root => root.querySelectorAll(".code").forEach(box => {
   box.querySelector("p").append(button);
 });
 
+document.addEventListener("change", e => {
+  if (e.target.matches("[data-show]")) e.target.form.elements.password.type = e.target.checked ? "text" : "password";
+});
+
 window.openGuide = async box => {
   let guide, release;
   const wait = text => { box.innerHTML = `<p class="wait"></p>`; box.firstChild.textContent = text; };
@@ -45,8 +49,11 @@ const all = s => [...document.querySelectorAll(s)];
 
 // Setup steps.
 const tabs = all("#guide .tabs button"), steps = all(".step");
+// Steps they finished with “Next step” keep a tick.
+let done = 0;
+try { done = +localStorage.getItem("botty-done") || 0; } catch {}
 const pick = (n, focus) => {
-  tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; });
+  tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; t.classList.toggle("past", i < done); });
   steps.forEach((s, i) => s.classList.toggle("on", i === n));
   try { localStorage.setItem("botty-step", n); } catch {}
   if (focus) tabs[n].focus();
@@ -65,5 +72,5 @@ tabs.forEach((t, i) => {
     if (move) { e.preventDefault(); pick((i + move + tabs.length) % tabs.length, true); }
   });
 });
-all(".next").forEach(b => b.addEventListener("click", () => { pick(b.dataset.to - 1, true); $("setup").querySelector(".guide").scrollIntoView(); }));
+all(".next").forEach(b => b.addEventListener("click", () => { done = Math.max(done, b.dataset.to - 1); try { localStorage.setItem("botty-done", done); } catch {} pick(b.dataset.to - 1, true); $("setup").querySelector(".guide").scrollIntoView(); }));
 };
