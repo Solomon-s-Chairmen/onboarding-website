@@ -41,7 +41,7 @@ const load = async () => {
   const lately = access.switched_at && Date.now() - new Date(access.switched_at) < 7 * 864e5;
   $("move").open = location.hash === "#move" || access.switch_requested || Boolean(lately);
   await openGuide($("guide"));
-  // Botty’s “Where do I find these?” links here, and the license key is at the top.
+  // Harvest’s “Where do I find these?” links here, and the license key is at the top.
   if (location.hash === "#setup") scrollTo(0, 0);
 };
 
@@ -82,8 +82,8 @@ const actions = {
   },
   share: async () => {
     const link = location.href.split("#")[0];
-    if (navigator.share) { try { await navigator.share({ title: "Botty setup", url: link }); } catch {} }
-    else location.href = "mailto:?subject=" + encodeURIComponent("Botty setup") + "&body=" + encodeURIComponent(link);
+    if (navigator.share) { try { await navigator.share({ title: "Harvest setup", url: link }); } catch {} }
+    else location.href = "mailto:?subject=" + encodeURIComponent("Harvest setup") + "&body=" + encodeURIComponent(link);
   }
 };
 view.addEventListener("click", e => { const button = e.target.closest("[data-do]"); if (button) actions[button.dataset.do](button); });

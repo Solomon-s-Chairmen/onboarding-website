@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wndafklsjmcxxyebprgy.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width">
-<title>Botty: automated futures trading for your Mac</title>
-<meta name="description" content="Botty is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
+<title>Harvest: automated futures trading for your Mac</title>
+<meta name="description" content="Harvest is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Botty: automated futures trading for your Mac">
-<meta property="og:description" content="Botty is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
+<meta property="og:title" content="Harvest: automated futures trading for your Mac">
+<meta property="og:description" content="Harvest is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:image" content="https://solomon-s-chairmen.github.io/onboarding-website/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=12" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="frame">
-<header class="top"><a class="logo" href="#top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3v18M17 2v17" stroke="currentColor" stroke-width="2"/><path d="M4 9h6v8H4zM14 5h6v9h-6z" fill="currentColor"/></svg>Botty</a>
+<header class="top"><a class="logo" href="#top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3v18M17 2v17" stroke="currentColor" stroke-width="2"/><path d="M4 9h6v8H4zM14 5h6v9h-6z" fill="currentColor"/></svg>Harvest</a>
 <nav aria-label="Main"><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html#signin">Sign in</a></nav>
 <div class="right"><a class="btn" href="access.html">Request access</a>
 <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg></summary><div><a href="#how">How it works</a><a href="#setup">Setup</a><a href="#packages">Packages</a><a href="#safety">Risk</a><a href="#help">Questions</a><a href="access.html#signin">Sign in</a></div></details></div></header>
@@ -25,39 +25,39 @@
 <main id="top">
 <section class="split hero"><div class="copy"><p class="chip"><b>For Mac</b> Trades through TopstepX</p>
 <h1>Automated futures trading, run from <em>your own Mac.</em></h1>
-<p>Botty connects to your TopstepX account, watches the market and trades by fixed rules. You press Start and stay in charge.</p>
+<p>Harvest connects to your TopstepX account, watches the market and trades by fixed rules. You press Start and stay in charge.</p>
 <div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a><a class="btn ghost" href="#how">See how it works</a></div>
 <p class="mono">macOS 12 or later. We approve each request before you can download it.</p></div>
 <div class="art"><canvas data-ascii="candles" data-live role="img" aria-label="Turning 3D trading candles drawn in text characters"></canvas><p class="mono l">Illustration, not real prices</p><p class="mono r">Move your pointer over it</p></div></section>
 
-<section class="stats" aria-label="Botty’s standard settings">
+<section class="stats" aria-label="Harvest’s standard settings">
 <div><p class="mono">Market <span class="dots"><i></i></span></p><b>MNQ or MES</b><p>Micro Nasdaq-100 or Micro S&amp;P 500 futures, depending on the strategy</p></div>
 <div><p class="mono">Position size <span class="dash"><i></i><i></i><i></i><i></i><i></i></span></p><b>5 or 10</b><p>micro contracts at most, depending on the strategy</p></div>
 <div><p class="mono">Daily loss limit <span class="steps"><i></i><i></i><i></i><i></i><i></i></span></p><b>$300</b><p>then no new trades that day</p></div>
 <div><p class="mono">Full bad day <span class="steps"><i></i><i></i><i></i><i></i><i></i></span></p><b>About $800</b><p>if the last trade also hits its $500 loss limit</p></div>
 <div><p class="mono">Daily profit <span class="steps up"><i></i><i></i><i></i><i></i><i></i></span></p><b>$1,000</b><p>then it stops for the day. Strategy 3 stops at $600.</p></div>
-<p class="foot-note">These are the standard settings. You can change them in Botty.</p></section>
+<p class="foot-note">These are the standard settings. You can change them in Harvest.</p></section>
 
 <section id="how"><div class="head mid"><p class="mono">How it works</p><h2>Connect once. Then press Start.</h2></div>
 <div class="three">
 <div><h3>Connect your account</h3><p>Paste your key and choose the account to trade.</p><div class="demo"><p class="type"><span class="mono">API key</span><b id="typed">••••••••••••</b></p></div></div>
-<div><h3>Botty watches the market</h3><p>It reads live prices and waits for its setup.</p><div class="demo"><div id="bars" class="bars" aria-hidden="true"></div><p class="mono" id="barsay">Reading live prices</p></div></div>
+<div><h3>Harvest watches the market</h3><p>It reads live prices and waits for its setup.</p><div class="demo"><div id="bars" class="bars" aria-hidden="true"></div><p class="mono" id="barsay">Reading live prices</p></div></div>
 <div><h3>It stops at your limits</h3><p>Once a day’s losses reach the limit, it takes no new trades.</p><div class="demo"><p class="meter"><span class="mono">Loss limit used</span><i><b id="used"></b></i><span class="tag" id="usedsay">No new trades today</span></p></div></div>
 </div></section>
 
-<section id="strategies"><div class="head"><div><p class="mono">Strategies</p><h2>Three strategies. You pick one.</h2></div><p>Botty runs one at a time. You can switch whenever it’s stopped.</p></div>
+<section id="strategies"><div class="head"><div><p class="mono">Strategies</p><h2>Three strategies. You pick one.</h2></div><p>Harvest runs one at a time. You can switch whenever it’s stopped.</p></div>
 <div class="three">
 <div><p class="mono">Micro Nasdaq-100, MNQ</p><h3>Strategy 1</h3><p>Measures the first 15 minutes after the 9:30 a.m. Eastern open, then looks for one of a few set entries until 10:00.</p></div>
 <div><p class="mono">Micro Nasdaq-100, MNQ</p><h3>Strategy 2</h3><p>Looks for a breakout from the first 5 minutes’ range until 11:00, when its trend checks agree. It takes no new trades after a win.</p></div>
 <div><p class="mono">Micro S&amp;P 500, MES</p><h3>Strategy 3</h3><p>Uses the same 5-minute range and trend checks as Strategy 2, until 11:00. It adds one pullback entry a day and skips trades against the 4-hour trend.</p></div>
 </div><p class="foot-note">Any of them can lose money. They trade only in the morning, a breakout can fail straight away, and many days have no trade.</p></section>
 
-<section id="look" class="look"><div class="head"><div><p class="mono">In the app</p><h2>One window tells you what Botty is doing.</h2></div><p>If a trade needs you, a red box says what happened and what to do, and your Mac alerts you.</p></div>
-<figure><div class="app" role="img" aria-label="Illustration of the Botty window, showing it connected and waiting for a trade"><p class="rail"><i></i><i></i><i></i><i></i><i></i></p><div class="screen">
+<section id="look" class="look"><div class="head"><div><p class="mono">In the app</p><h2>One window tells you what Harvest is doing.</h2></div><p>If a trade needs you, a red box says what happened and what to do, and your Mac alerts you.</p></div>
+<figure><div class="app" role="img" aria-label="Illustration of the Harvest window, showing it connected and waiting for a trade"><p class="rail"><i></i><i></i><i></i><i></i><i></i></p><div class="screen">
 <p class="row"><b>Overview</b><span class="on">● Looking for a trade</span><span class="acct">Practice account</span><i>Stop</i></p>
-<div class="tile chart"><b>Profit</b><p>Your results show here after Botty’s first closed trade.</p></div>
+<div class="tile chart"><b>Profit</b><p>Your results show here after Harvest’s first closed trade.</p></div>
 <div class="tile month"><b>Calendar</b><svg viewBox="0 0 140 100" aria-hidden="true"><defs><pattern id="days" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="16" height="16" rx="4" fill="#232c1a"/></pattern></defs><path fill="url(#days)" d="M0 0h140v100H0z"/><rect x="62.5" y="42.5" width="15" height="15" rx="4" fill="none" stroke="#c9ee73"/></svg></div>
-<div class="tile"><b>What Botty is doing</b><p>Connected. Waiting for its setup.</p><p class="pairs"><span>Market prices<b>Streaming</b></span><span>TopstepX<b>Ready</b></span></p></div>
+<div class="tile"><b>What Harvest is doing</b><p>Connected. Waiting for its setup.</p><p class="pairs"><span>Market prices<b>Streaming</b></span><span>TopstepX<b>Ready</b></span></p></div>
 <div class="tile today"><b>Today</b><p>No closed trades yet.</p><p class="row"><span>Loss limit</span><span>$0 of $300</span></p></div></div></div><figcaption class="mono">Illustration, not a screenshot or real results</figcaption></figure></section>
 
 <section id="setup"><div class="head"><div><p class="mono">Setup</p><h2>Setup opens once you have access.</h2></div><p>The download, your license key and the step-by-step guide are only for people we’ve approved.</p></div>
@@ -74,70 +74,70 @@
 <h3>Locked until you’re approved</h3><ol><li>Create an account and request access.</li><li>We review your request.</li><li>Read and accept the agreements.</li><li>Get your license key, the download and the guide.</li></ol>
 <div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a><a class="btn ghost" href="access.html#signin">I already have an account</a></div></div></div></section>
 
-<section id="trade"><div class="head"><div><p class="mono">Inside a trade</p><h2>What Botty does, stage by stage.</h2></div><p>Pick a stage to see it on the chart.</p></div>
+<section id="trade"><div class="head"><div><p class="mono">Inside a trade</p><h2>What Harvest does, stage by stage.</h2></div><p>Pick a stage to see it on the chart.</p></div>
 <div class="chart"><svg id="chart" role="img" aria-label="Illustrated price candles with one stage of a trade highlighted"></svg><p class="mono">Illustration, not real prices or results</p></div>
 <div class="day" role="group" aria-label="Stages of a trade">
-<button type="button" data-from="0" data-to="14"><b>Watch</b><span>Botty follows live prices and marks a range.</span></button>
+<button type="button" data-from="0" data-to="14"><b>Watch</b><span>Harvest follows live prices and marks a range.</span></button>
 <button type="button" data-from="14" data-to="22"><b>Wait</b><span>It takes no trade until its setup appears.</span></button>
 <button type="button" data-from="22" data-to="26"><b>Enter</b><span>It places the order and sets a stop.</span></button>
 <button type="button" data-from="26" data-to="42"><b>Manage</b><span>It follows the trade and can move the stop.</span></button>
 <button type="button" data-from="42" data-to="54"><b>Close</b><span>The trade ends and the result shows on the card.</span></button></div></section>
 
-<section id="packages"><div class="head"><div><p class="mono">Planned packages</p><h2>Match Botty to your account size.</h2></div>
+<section id="packages"><div class="head"><div><p class="mono">Planned packages</p><h2>Match Harvest to your account size.</h2></div>
 <div class="toggle" role="group" aria-label="Topstep plan type"><button type="button" data-plan="std" aria-pressed="true">Standard</button><button type="button" data-plan="naf" aria-pressed="false">No activation fee</button></div></div>
 <div class="slide"><label for="size">Account size <output id="sizesay" for="size">50K</output></label><input type="range" id="size" min="0" max="2" step="1" value="0"><div class="marks mono" aria-hidden="true"><span>50K</span><span>100K</span><span>150K</span></div></div>
 <div class="tickets"><article class="ticket on" data-loss="2000" data-std="49" data-naf="95" data-size="50K">
-<div class="who"><p class="mono">Combine account</p><h3>50K</h3><p class="cost"><b>$78</b> a month before Botty</p></div>
+<div class="who"><p class="mono">Combine account</p><h3>50K</h3><p class="cost"><b>$78</b> a month before Harvest</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$3,000</p><p><span>Maximum loss limit</span>$2,000</p><p><span>Full bad day, standard settings</span>About $800, or 40%</p><p><span>Largest position</span>5 mini or 50 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="33.3"></i><i data-width="22.2"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Harvest price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="33.3"></i><i data-width="22.2"></i></div><p class="mono">Target against loss limit</p></div></article>
 <article class="ticket" data-loss="3000" data-std="99" data-naf="149" data-size="100K">
-<div class="who"><p class="mono">Combine account</p><h3>100K</h3><p class="cost"><b>$128</b> a month before Botty</p></div>
+<div class="who"><p class="mono">Combine account</p><h3>100K</h3><p class="cost"><b>$128</b> a month before Harvest</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$6,000</p><p><span>Maximum loss limit</span>$3,000</p><p><span>Full bad day, standard settings</span>About $800, or 27%</p><p><span>Largest position</span>10 mini or 100 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="66.7"></i><i data-width="33.3"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Harvest price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="66.7"></i><i data-width="33.3"></i></div><p class="mono">Target against loss limit</p></div></article>
 <article class="ticket" data-loss="4500" data-std="199" data-naf="229" data-size="150K">
-<div class="who"><p class="mono">Combine account</p><h3>150K</h3><p class="cost"><b>$228</b> a month before Botty</p></div>
+<div class="who"><p class="mono">Combine account</p><h3>150K</h3><p class="cost"><b>$228</b> a month before Harvest</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$9,000</p><p><span>Maximum loss limit</span>$4,500</p><p><span>Full bad day, standard settings</span>About $800, or 18%</p><p><span>Largest position</span>15 mini or 150 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="100"></i><i data-width="50"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Harvest price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="100"></i><i data-width="50"></i></div><p class="mono">Target against loss limit</p></div></article>
 </div>
-<div class="notes"><p>These packages aren’t on sale yet. We’ll add Botty’s price when it’s set. We don’t show a pass rate or expected profit, because we don’t have a long enough trading record to give you an honest number.</p>
+<div class="notes"><p>These packages aren’t on sale yet. We’ll add Harvest’s price when it’s set. We don’t show a pass rate or expected profit, because we don’t have a long enough trading record to give you an honest number.</p>
 <p>Monthly costs are the Topstep plan plus $29 for API access. Topstep lists the code <b>topstep</b> for half off the API plan, which makes it $14.50. The Standard plan also adds a $149 activation fee for each funded account you earn. Sources: Topstep’s <a href="https://help.topstep.com/en/articles/8284197-trading-combine-parameters">account rules</a> and <a href="https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions">prices</a>, checked December 24, 2026. Topstep can change them.</p>
 <p>Every package will include the Mac app, this setup guide, a short trading course and terms to accept before you start.</p></div></section>
 
-<section id="safety"><div class="head"><div><p class="mono">Risk and safety</p><h2>Know what one bad day can cost.</h2></div><p>With standard settings, Botty takes no new trades once the day’s closed losses reach $300. One more trade can still lose about $500, so plan for about $800.</p></div>
+<section id="safety"><div class="head"><div><p class="mono">Risk and safety</p><h2>Know what one bad day can cost.</h2></div><p>With standard settings, Harvest takes no new trades once the day’s closed losses reach $300. One more trade can still lose about $500, so plan for about $800.</p></div>
 <div class="panes"><div class="gauge"><h3>A full bad day on a <span id="gsize">50K</span> account</h3><svg viewBox="0 0 240 138" role="img" aria-labelledby="gsay"><path d="M20 125a100 100 0 0 1 200 0" pathLength="100"/><path id="needle" d="M20 125a100 100 0 0 1 200 0" pathLength="100"/><text x="120" y="112" id="gnum">40%</text></svg><p id="gsay">About $800 is 40% of the $2,000 maximum loss. That’s $300 in closed losses plus one $500 trade. A fast market can make it more.</p></div>
-<div><h3>You choose the account</h3><p>Botty trades only the account you pick, and its losses count toward that account’s Topstep rules. It can’t trade Live Funded accounts.</p></div>
-<div><h3>Your key stays with you</h3><p>Botty keeps your API key in your Mac’s Keychain and uses it only to connect to TopstepX.</p></div>
-<div><h3>It trades from your Mac</h3><p>Topstep requires orders to come from your own device. Don’t run Botty on a rented server or through a VPN.</p></div>
-<div><h3>You need to be there</h3><p>Press Start before 9:30 a.m. Eastern, stay with Botty while it runs, and check TopstepX afterward for open positions or orders.</p></div></div>
-<div class="risk"><h3>Futures trading is risky</h3><div><p>You can lose money trading futures, and on some accounts you can lose more than you put in. Botty is software that you run yourself. It isn’t personal advice, and it can’t promise a profit, a passed evaluation or a payout.</p><p>Results on simulated accounts don’t show the full effect of real fills, fees or market conditions, and they don’t predict real results.</p></div></div></section>
+<div><h3>You choose the account</h3><p>Harvest trades only the account you pick, and its losses count toward that account’s Topstep rules. It can’t trade Live Funded accounts.</p></div>
+<div><h3>Your key stays with you</h3><p>Harvest keeps your API key in your Mac’s Keychain and uses it only to connect to TopstepX.</p></div>
+<div><h3>It trades from your Mac</h3><p>Topstep requires orders to come from your own device. Don’t run Harvest on a rented server or through a VPN.</p></div>
+<div><h3>You need to be there</h3><p>Press Start before 9:30 a.m. Eastern, stay with Harvest while it runs, and check TopstepX afterward for open positions or orders.</p></div></div>
+<div class="risk"><h3>Futures trading is risky</h3><div><p>You can lose money trading futures, and on some accounts you can lose more than you put in. Harvest is software that you run yourself. It isn’t personal advice, and it can’t promise a profit, a passed evaluation or a payout.</p><p>Results on simulated accounts don’t show the full effect of real fills, fees or market conditions, and they don’t predict real results.</p></div></div></section>
 
 <section id="help"><div class="head"><div><p class="mono">Questions</p><h2>Before you ask for access.</h2></div><p>Already set up? <a href="access.html#help">Sign in for help with a problem.</a></p></div>
 <div class="faq">
 <div><h3>How do I get access?</h3><p>Create an account, tell us who you are and we’ll review your request. Sign in again to see the answer. Once you’re approved, you accept the agreements and setup opens.</p></div>
 <div><h3>What do I need?</h3><p>A Mac with macOS 12 or later, a Topstep account on TopstepX and API access from ProjectX. Setup walks you through each one.</p></div>
 <div><h3>Can it promise a profit?</h3><p>No. You can lose money on any day, and past results don’t tell you what comes next.</p></div>
-<div><h3>Can I run it on Windows or my phone?</h3><p>No. Botty runs only on a Mac. You can get its alerts on your phone through Discord.</p></div>
+<div><h3>Can I run it on Windows or my phone?</h3><p>No. Harvest runs only on a Mac. You can get its alerts on your phone through Discord.</p></div>
 <div><h3>When should I start it?</h3><p>Plan to press Start before 9:30 a.m. Eastern, when the U.S. stock market opens. Many days have no trade.</p></div>
-<div><h3>Does my Mac need to stay on?</h3><p>Yes. Keep it plugged in, online and open while Botty runs. If the Mac sleeps, Botty can’t manage an open trade.</p></div>
-<div><h3>Can I change the limits?</h3><p>Yes. In Botty’s settings you choose the daily loss and profit limits, the limits for each trade, the number of contracts and how many trades it takes a day.</p></div>
-<div><h3>Can I trade the same account myself?</h3><p>Not while Botty runs. It expects to be the only one placing orders on that account.</p></div>
+<div><h3>Does my Mac need to stay on?</h3><p>Yes. Keep it plugged in, online and open while Harvest runs. If the Mac sleeps, Harvest can’t manage an open trade.</p></div>
+<div><h3>Can I change the limits?</h3><p>Yes. In Harvest’s settings you choose the daily loss and profit limits, the limits for each trade, the number of contracts and how many trades it takes a day.</p></div>
+<div><h3>Can I trade the same account myself?</h3><p>Not while Harvest runs. It expects to be the only one placing orders on that account.</p></div>
 <div><h3>Which accounts can it trade?</h3><p>The Topstep account you choose, except Live Funded accounts, where Topstep doesn’t allow API trading.</p></div>
 <div><h3>Can I use it on two Macs?</h3><p>A license key works on one Mac at a time. If you get a new Mac, you can ask to move your key from your setup page.</p></div>
 </div></section>
 
-<section class="split end"><div class="copy"><h2>Ready to put <em>Botty to work?</em></h2><p id="last">Ask for access and we’ll review your request.</p><div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a></div></div>
+<section class="split end"><div class="copy"><h2>Ready to put <em>Harvest to work?</em></h2><p id="last">Ask for access and we’ll review your request.</p><div class="acts"><a class="btn" href="access.html">Request access <span aria-hidden="true">→</span></a></div></div>
 <div class="art"><canvas data-ascii="laptop" data-live role="img" aria-label="A turning 3D laptop with price candles, drawn in text characters"></canvas></div></section>
 </main>
-<footer><div class="foot"><p><b>Botty</b><br>Made by AC Capital.</p><p><a href="access.html">Request access</a><a href="#packages">Packages</a></p><p><a href="#safety">Risk and safety</a><a href="#help">Questions</a></p><p>Not affiliated with or endorsed by Topstep or ProjectX.</p></div><canvas id="word" aria-hidden="true"></canvas></footer>
+<footer><div class="foot"><p><b>Harvest</b><br>Made by AC Capital.</p><p><a href="access.html">Request access</a><a href="#packages">Packages</a></p><p><a href="#safety">Risk and safety</a><a href="#help">Questions</a></p><p>Not affiliated with or endorsed by Topstep or ProjectX.</p></div><canvas id="word" aria-hidden="true"></canvas></footer>
 </div>
-<template id="mine"><section class="keycard"><div><p class="mono">You have access</p><h2>Your license key</h2><p>You’ll paste it into Botty in step 6. It’s only for you, so don’t share it.</p></div>
+<template id="mine"><section class="keycard"><div><p class="mono">You have access</p><h2>Your license key</h2><p>You’ll paste it into Harvest in step 6. It’s only for you, so don’t share it.</p></div>
 <div><div class="code"><p class="mono">License key</p><pre><code></code></pre></div><p>Your key works on one Mac at a time. <a href="access.html#move">Move to a new Mac</a></p></div></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
-<script src="config.js?v=11"></script>
-<script src="api.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="api.js?v=12"></script>
 <script src="three.min.js"></script>
-<script src="visuals.js?v=11"></script>
-<script src="guide.js?v=11"></script>
-<script src="page.js?v=11"></script>
+<script src="visuals.js?v=12"></script>
+<script src="guide.js?v=12"></script>
+<script src="page.js?v=12"></script>
 </body>
 </html>

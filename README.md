@@ -1,6 +1,6 @@
-# Botty website
+# Harvest website
 
-The public website for Botty. It's plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves it from the root of `main`.
+The public website for Harvest. It's plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves it from the root of `main`.
 
 | File | What it holds |
 | --- | --- |
@@ -15,6 +15,6 @@ The public website for Botty. It's plain HTML, CSS and JavaScript, with no build
 
 When you change a script or `style.css`, raise the `?v=` number after its name in the three `.html` files, so browsers don't mix old and new files.
 
-The setup guide and the Mac app aren't here. They're in private storage that only approved customers can open. Installed copies of Botty read `version.json` to see if there's an update.
+The setup guide and the Mac app aren't here. They're in private storage that only approved customers can open. Installed copies of Harvest read `version.json` to see if there's an update.
 
 This repository is public. Don't add keys, trading data, customers' details, the setup guide, the Mac app or bot code. The publishable key in `config.js` is the one exception, because it's meant to be public.

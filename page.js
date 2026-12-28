@@ -135,9 +135,12 @@ const makeWord = () => {
   const w = word.clientWidth, h = word.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2), c = document.createElement("canvas");
   c.width = w; c.height = h;
   const g = c.getContext("2d");
-  g.font = `600 ${h * .95}px Figtree, system-ui, sans-serif`;
+  const font = size => { g.font = `600 ${size}px Figtree, system-ui, sans-serif`; };
+  font(h * .95);
+  const wide = g.measureText("Harvest").width;
+  if (wide > w * .96) font(h * .95 * w * .96 / wide);
   g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("Botty", w / 2, h * .5);
+  g.fillText("Harvest", w / 2, h * .5);
   const px = g.getImageData(0, 0, w, h).data;
   dots = [];
   for (let y = 3; y < h; y += 6) for (let x = 3; x < w; x += 6) if (px[(y * w + x) * 4 + 3] > 120) dots.push([x, y]);

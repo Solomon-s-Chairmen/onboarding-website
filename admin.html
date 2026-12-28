@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wndafklsjmcxxyebprgy.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width">
-<title>Botty admin</title>
+<title>Harvest admin</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=12" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="frame">
-<header class="top"><a class="logo" href="./"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3v18M17 2v17" stroke="currentColor" stroke-width="2"/><path d="M4 9h6v8H4zM14 5h6v9h-6z" fill="currentColor"/></svg>Botty</a><div class="right"><span class="who-in" id="who"></span><button type="button" class="btn ghost" id="out" hidden>Sign out</button></div></header>
+<header class="top"><a class="logo" href="./"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3v18M17 2v17" stroke="currentColor" stroke-width="2"/><path d="M4 9h6v8H4zM14 5h6v9h-6z" fill="currentColor"/></svg>Harvest</a><div class="right"><span class="who-in" id="who"></span><button type="button" class="btn ghost" id="out" hidden>Sign out</button></div></header>
 <main id="top">
 <div id="view"></div>
 </main>
@@ -36,7 +36,7 @@
 <article class="item"><h2>Part B: Website and customer access</h2><p>Phases 9 and 10 are already done for this site.</p><dl><div><dt>9. Database</dt><dd>Create the tables, access rules and first admin.</dd></div><div><dt>10. Website</dt><dd>Test it on your computer, then publish.</dd></div><div><dt>11. Customers</dt><dd>Publish the agreements, upload the app and guide, then approve people under Requests.</dd></div></dl></article>
 <article class="item"><h2>Part C: Customer app</h2><p>Each time there’s a new version.</p><dl><div><dt>12. Build</dt><dd>Let GitHub build the download.</dd></div><div><dt>13. Release</dt><dd>Upload it under Setup files.</dd></div><div><dt>14. Try it</dt><dd>Install it on a Mac the way a customer would.</dd></div></dl></article></section>
 <section class="desk" id="files" hidden><h1>Setup files</h1><p>Only approved people who accepted the agreements can open these.</p>
-<form class="item" data-form="app"><h2>Mac app</h2><p id="release"></p><label>Botty .dmg file<input type="file" name="file" accept=".dmg" required><small>Keep the name it was built with, such as Botty-0.4.0.dmg. The version and safety code come from the file.</small></label><p class="say" role="alert"></p><button class="btn">Upload app</button></form>
+<form class="item" data-form="app"><h2>Mac app</h2><p id="release"></p><label>Harvest .dmg file<input type="file" name="file" accept=".dmg" required><small>Keep the name it was built with, such as Harvest-0.7.0.dmg. The version and safety code come from the file.</small></label><p class="say" role="alert"></p><button class="btn">Upload app</button></form>
 <form class="item" data-form="guide"><h2>Setup guide</h2><p id="guided"></p><label>guide.html<input type="file" name="file" accept=".html" required></label><p class="say" role="alert"></p><button class="btn">Upload guide</button></form></section></template>
 
 <template id="request"><article class="item"><header><div><h2 data-text="name"></h2><p data-text="email"></p></div><span class="state" data-text="state"></span></header>
@@ -46,9 +46,9 @@
 
 <template id="paper"><form class="item"><header><h2 data-text="title"></h2><span class="state" data-text="state"></span></header><label>Title<input name="title" maxlength="120" required></label><label>Full text<textarea name="body" rows="12" placeholder="Paste the agreement here"></textarea></label><label class="tick"><input type="checkbox" name="published"><span>Published</span></label><p class="say" role="alert"></p><button class="btn">Save</button></form></template>
 
-<script src="config.js?v=11"></script>
-<script src="api.js?v=11"></script>
-<script src="guide.js?v=11"></script>
-<script src="admin.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="api.js?v=12"></script>
+<script src="guide.js?v=12"></script>
+<script src="admin.js?v=12"></script>
 </body>
 </html>
