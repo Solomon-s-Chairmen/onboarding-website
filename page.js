@@ -99,8 +99,10 @@ const chartSize = new ResizeObserver(drawChart);
 chartSize.observe(chart);
 
 // Three small demos. They run only while on screen.
-$("bars").innerHTML = [30, 46, 38, 60, 34, 50, 42, 28, 40, 66].map(h => `<i style="height:${h}px"></i>`).join("");
+$("bars").innerHTML = [30, 46, 38, 60, 34, 50, 42, 28, 40, 66].map(h => `<i data-height="${h}"></i>`).join("");
 const bars = all("#bars i");
+bars.forEach(b => { b.style.height = b.dataset.height + "px"; });
+all(".pair i").forEach(b => { b.style.width = b.dataset.width + "%"; });
 const demo = n => {
   $("typed").textContent = "•".repeat(Math.min(12, n % 20)) + (n % 20 < 12 ? "|" : "");
   const k = n % 20;

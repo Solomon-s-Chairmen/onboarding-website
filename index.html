@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wndafklsjmcxxyebprgy.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width">
 <title>Botty: automated futures trading for your Mac</title>
 <meta name="description" content="Botty is a Mac app that trades Micro Nasdaq-100 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
@@ -10,9 +11,9 @@
 <meta property="og:description" content="Botty is a Mac app that trades Micro Nasdaq-100 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:image" content="https://solomon-s-chairmen.github.io/onboarding-website/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="frame">
@@ -76,15 +77,15 @@
 <div class="tickets"><article class="ticket on" data-loss="2000" data-std="49" data-naf="95" data-size="50K">
 <div class="who"><p class="mono">Combine account</p><h3>50K</h3><p class="cost"><b>$78</b> a month before Botty</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$3,000</p><p><span>Maximum loss limit</span>$2,000</p><p><span>Full bad day, standard settings</span>About $800, or 40%</p><p><span>Largest position</span>5 mini or 50 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i style="width:33.333333333333336%"></i><i style="width:22.22222222222222%"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="33.3"></i><i data-width="22.2"></i></div><p class="mono">Target against loss limit</p></div></article>
 <article class="ticket" data-loss="3000" data-std="99" data-naf="149" data-size="100K">
 <div class="who"><p class="mono">Combine account</p><h3>100K</h3><p class="cost"><b>$128</b> a month before Botty</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$6,000</p><p><span>Maximum loss limit</span>$3,000</p><p><span>Full bad day, standard settings</span>About $800, or 27%</p><p><span>Largest position</span>10 mini or 100 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i style="width:66.66666666666667%"></i><i style="width:33.333333333333336%"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="66.7"></i><i data-width="33.3"></i></div><p class="mono">Target against loss limit</p></div></article>
 <article class="ticket" data-loss="4500" data-std="199" data-naf="229" data-size="150K">
 <div class="who"><p class="mono">Combine account</p><h3>150K</h3><p class="cost"><b>$228</b> a month before Botty</p></div>
 <div class="facts"><p><span>Profit target to pass</span>$9,000</p><p><span>Maximum loss limit</span>$4,500</p><p><span>Full bad day, standard settings</span>About $800, or 18%</p><p><span>Largest position</span>15 mini or 150 micro</p></div>
-<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i style="width:100.0%"></i><i style="width:50.0%"></i></div><p class="mono">Target against loss limit</p></div></article>
+<div class="stub"><p class="mono">Botty price</p><p class="price">To be announced</p><div class="pair" aria-hidden="true"><i data-width="100"></i><i data-width="50"></i></div><p class="mono">Target against loss limit</p></div></article>
 </div>
 <div class="notes"><p>These packages aren’t on sale yet. We’ll add Botty’s price when it’s set. We don’t show a pass rate or expected profit, because we don’t have a long enough trading record to give you an honest number.</p>
 <p>Monthly costs are the Topstep plan plus $29 for API access. Topstep lists the code <b>topstep</b> for half off the API plan, which makes it $14.50. The Standard plan also adds a $149 activation fee for each funded account you earn. Sources: Topstep’s <a href="https://help.topstep.com/en/articles/8284197-trading-combine-parameters">account rules</a> and <a href="https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions">prices</a>, checked December 24, 2026. Topstep can change them.</p>
@@ -120,11 +121,11 @@
 <template id="mine"><section class="keycard"><div><p class="mono">You have access</p><h2>Your license key</h2><p>You’ll paste it into Botty in step 6. It’s only for you, so don’t share it.</p></div>
 <div><div class="code"><p class="mono">License key</p><pre><code></code></pre></div><p>Your key works on one Mac at a time. <a href="access.html#move">Move to a new Mac</a></p></div></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
-<script src="config.js?v=7"></script>
-<script src="api.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="api.js?v=8"></script>
 <script src="three.min.js"></script>
-<script src="visuals.js?v=7"></script>
-<script src="guide.js?v=7"></script>
-<script src="page.js?v=7"></script>
+<script src="visuals.js?v=8"></script>
+<script src="guide.js?v=8"></script>
+<script src="page.js?v=8"></script>
 </body>
 </html>
