@@ -85,7 +85,7 @@ const loadRequests = async () => {
     const tell = item.querySelector(".tell"), page = new URL("access.html", location.href).href;
     const moved = r.switched_at && Date.now() - new Date(r.switched_at) < 7 * 864e5;
     tell.hidden = r.status !== "approved";
-    tell.querySelector("p").textContent = moved ? `Your Botty license key is ready for your new Mac. Your setup steps are here: ${page}` : `You’re approved for Botty. Sign in here to start your setup: ${page}`;
+    tell.querySelector("p").textContent = moved ? `Your Harvest license key is ready for your new Mac. Your setup steps are here: ${page}` : `You’re approved for Harvest. Sign in here to start your setup: ${page}`;
     tell.querySelector("button").addEventListener("click", async e => {
       try { await navigator.clipboard.writeText(tell.querySelector("p").textContent); e.target.textContent = "Copied. Send it to them now"; }
       catch { getSelection().selectAllChildren(tell.querySelector("p")); e.target.textContent = "Selected. Copy it and send it to them"; }
@@ -96,7 +96,7 @@ const loadRequests = async () => {
       e.preventDefault();
       no.dataset.sure = 1;
       no.textContent = "Yes, remove access";
-      form.querySelector(".say").textContent = "This closes the download and guide, and turns off their license key. If their Botty is running, it takes no new trades and stops within about 30 minutes, or later if a trade is open.";
+      form.querySelector(".say").textContent = "This closes the download and guide, and turns off their license key. If their Harvest is running, it takes no new trades and stops within about 30 minutes, or later if a trade is open.";
     });
     return part;
   }));
@@ -142,8 +142,8 @@ const loadFiles = async () => {
 };
 const uploads = {
   app: async file => {
-    const version = (file.name.match(/^Botty-(\d+\.\d+\.\d+)\.dmg$/) || [])[1];
-    if (!version) throw new Error("The file’s name must look like Botty-0.4.0.dmg.");
+    const version = (file.name.match(/^Harvest-(\d+\.\d+\.\d+)\.dmg$/) || [])[1];
+    if (!version) throw new Error("The file’s name must look like Harvest-0.7.0.dmg.");
     const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
     const sha256 = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
     await botty.save(file.name, file, "application/x-apple-diskimage");
@@ -151,7 +151,7 @@ const uploads = {
   },
   guide: async file => {
     const text = await file.text();
-    if (!text.includes('id="step1"')) throw new Error("This doesn’t look like Botty’s guide.html.");
+    if (!text.includes('id="step1"')) throw new Error("This doesn’t look like Harvest’s guide.html.");
     await botty.call("save_guide", { p_body: text });
   }
 };
