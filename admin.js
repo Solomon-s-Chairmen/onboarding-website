@@ -24,7 +24,7 @@ const load = async () => {
     if (!(await botty.call("my_access")).admin) return show("refused", { email: botty.email });
     show("panel");
     pick("requests");
-    await Promise.all([loadRequests(), loadPapers(), loadFiles()]);
+    await Promise.all([loadRequests(), loadCustomers(), loadPapers(), loadFiles()]);
   } catch (error) { botty.email ? show("failed", { problem: error.message }) : show("enter"); }
 };
 
@@ -109,6 +109,69 @@ const act = async (form, work) => {
   catch (error) { say.textContent = error.message; buttons.forEach(b => { b.disabled = false; }); }
 };
 
+const money = amount => (amount > 0 ? "+" : amount < 0 ? "−" : "") + Math.abs(amount).toLocaleString("en-US", { style: "currency", currency: "USD" });
+const make = (tag, text = "", name = "") => { const el = document.createElement(tag); el.textContent = text; el.className = name; return el; };
+const gain = amount => amount > 0 ? "up" : amount < 0 ? "down" : "";
+// One line for each kind of account.
+const table = lines => {
+  const scroll = make("div", "", "sums"), sums = make("table"), top = make("tr");
+  top.append(...["Account", "Today", "This week", "This month", "All time", "Trades", "Won"].map(text => { const cell = make("th", text); cell.scope = "col"; return cell; }));
+  sums.append(top, ...lines.map(line => {
+    const row = make("tr"), kind = make("th", line.account_kind);
+    kind.scope = "row";
+    row.append(kind, ...[line.today, line.week, line.month, line.total].map(amount => make("td", money(amount), gain(amount))), make("td", line.trades), make("td", Math.round(line.wins / line.trades * 100) + "%"));
+    return row;
+  }));
+  scroll.append(sums);
+  return scroll;
+};
+const EVENTS = { opened: "Opened Harvest", started: "Pressed Start", stopped: "Harvest stopped", strategy: "Changed strategy", trade: "A trade opened", problem: "Problem" };
+// The app reports every 5 minutes while it's open.
+const online = person => person.last_seen && Date.now() - new Date(person.last_seen) < 12 * 60e3;
+const doing = person => !person.has_access ? "No access" : !person.last_seen ? "No report yet" : !online(person) ? "Offline" : person.in_trade ? "In a trade" : person.running ? "Running" : "Open, not running";
+const loadCustomers = async () => {
+  try {
+    const people = await botty.call("customer_activity"), all = new Map();
+    for (const line of people.flatMap(p => p.results)) {
+      const sum = all.get(line.account_kind) || { account_kind: line.account_kind };
+      for (const key of ["today", "week", "month", "total", "trades", "wins"]) sum[key] = (sum[key] || 0) + line[key];
+      all.set(line.account_kind, sum);
+    }
+    const running = people.filter(p => p.has_access && online(p) && p.running).length;
+    $("active").textContent = !people.length ? "No customers yet." : `${people.length} customer${people.length === 1 ? "" : "s"}, ${running} running Harvest now.`;
+    $("totals").replaceChildren();
+    if (all.size) {
+      const box = make("article", "", "item");
+      box.append(make("h2", "Everyone together"), table([...all.values()].sort((a, b) => a.account_kind.localeCompare(b.account_kind))));
+      $("totals").append(box);
+    }
+    $("people").replaceChildren(...people.map(p => {
+      const part = copy("person", {
+        name: p.name, email: p.email || "", state: doing(p),
+        seen: p.last_seen ? day(p.last_seen) : "Nothing yet. Reports start once they accept sharing in the app’s Account setup.",
+        setup: [p.strategy, p.account_kind, p.version && "Harvest " + p.version].filter(Boolean).join(", ") || "Unknown"
+      });
+      part.querySelector(".results").append(p.results.length ? table(p.results) : make("p", "No closed trades yet."));
+      const fill = (name, rows) => {
+        const box = part.querySelector(`[data-list=${name}]`);
+        box.hidden = !rows.length;
+        box.querySelector("ul").append(...rows);
+      };
+      fill("trades", p.trades.map(t => {
+        const row = make("li");
+        row.append(make("span", day(t.closed_at)), make("span", [t.side, t.strategy, t.account_kind].filter(Boolean).join(", ")), make("b", money(t.profit), gain(t.profit)));
+        return row;
+      }));
+      fill("events", p.events.map(e => {
+        const row = make("li");
+        row.append(make("span", day(e.at)), make("span", (EVENTS[e.kind] || e.kind) + (e.detail ? ": " + e.detail : "")));
+        return row;
+      }));
+      return part;
+    }));
+  } catch (error) { $("active").textContent = error.message; }
+};
+
 const loadPapers = async () => {
   const papers = await botty.rows("agreements?select=*&order=position,id");
   $("papers").replaceChildren(...papers.map(p => {
@@ -175,6 +238,7 @@ view.addEventListener("click", e => {
   const tab = e.target.closest("[data-tab]");
   if (tab) pick(tab.dataset.tab);
   if (e.target.closest("[data-do=reload]")) load();
+  if (e.target.closest("[data-do=recount]")) loadCustomers();
   if (e.target.closest("[data-do=refresh]")) loadRequests().catch(error => { $("total").textContent = error.message; });
 });
 $("out").addEventListener("click", async () => { await botty.signOut(); show("enter"); });
