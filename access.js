@@ -41,6 +41,8 @@ const load = async () => {
   const lately = access.switched_at && Date.now() - new Date(access.switched_at) < 7 * 864e5;
   $("move").open = location.hash === "#move" || access.switch_requested || Boolean(lately);
   await openGuide($("guide"));
+  // Botty’s “Where do I find these?” links here, and the license key is at the top.
+  if (location.hash === "#setup") scrollTo(0, 0);
 };
 
 const moved = () => access.switch_requested ? "We have your request. Come back here to see when your key is ready."
@@ -73,7 +75,7 @@ const actions = {
   enter: () => swap("enter"),
   forgot: () => swap("forgot"),
   restart: async () => { await botty.signOut(); show("join"); },
-  reload: load,
+  reload: () => current === "pending" ? check() : load(),
   move: async button => {
     try { await botty.call("request_mac_switch"); access.switch_requested = true; button.hidden = true; view.querySelector("[data-text=moved]").textContent = moved(); }
     catch (error) { button.nextElementSibling.textContent = error.message; }
@@ -87,7 +89,17 @@ const actions = {
 view.addEventListener("click", e => { const button = e.target.closest("[data-do]"); if (button) actions[button.dataset.do](button); });
 $("out").addEventListener("click", async () => { await botty.signOut(); $("admin")?.remove(); show("enter"); });
 
-// Someone waiting sees the answer as soon as they come back to this tab.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && current === "pending") load(); });
+// Someone waiting sees the answer without reloading the page.
+const check = async () => {
+  let now;
+  try { now = await botty.call("my_access"); }
+  catch (error) { return botty.email ? void ($("checked").textContent = error.message) : load(); }
+  if (current !== "pending") return;
+  if (now.status !== "pending") return load();
+  $("checked").textContent = `No answer yet. Checked at ${new Date().toLocaleTimeString([], { timeStyle: "short" })}.`;
+};
+const waiting = () => { if (!document.hidden && current === "pending") check(); };
+document.addEventListener("visibilitychange", waiting);
+setInterval(waiting, 60000);
 load();
 }
