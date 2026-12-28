@@ -98,3 +98,5 @@ p .text{padding:0;font:inherit;text-align:left}select{font-family:inherit;font-s
 .tell{display:grid;justify-items:start}.tell p{padding:10px 14px;border-radius:9px;background:var(--raise);overflow-wrap:anywhere}
 .onmac{margin:10px 0}
 @media(max-width:700px){.onmac,.rail,.app .acct{display:none}.screen{grid-template-columns:minmax(0,1fr)}.app .row i{margin-left:auto}.month{display:none}}
+.bar button{flex:none}.sums{overflow-x:auto}.sums table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}.sums :is(th,td){padding:9px 14px 9px 0;border-top:1px solid var(--line);text-align:right;font-weight:400}.sums :is(th,td):first-child{text-align:left}.sums tr:first-child th{border-top:0;color:var(--soft);font-size:14px}.up{color:var(--lime)}.down{color:#ffb39d}
+.log{margin:10px 0 0;padding:0;list-style:none}.log li{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:4px 16px;padding:8px 0;border-top:1px solid var(--line)}.log span:first-child{color:var(--soft)}.log b{font-weight:500}@media(max-width:700px){.log li{grid-template-columns:minmax(0,1fr) auto}.log span:first-child{grid-column:1/-1}}
