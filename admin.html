@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wndafklsjmcxxyebprgy.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width">
 <title>Botty admin</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="frame">
@@ -23,6 +24,14 @@
 
 <template id="enter"><section class="card"><h1>Admin sign in</h1>
 <form data-form="enter"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="say" role="alert"></p><button class="btn">Sign in</button></form></section></template>
+
+<template id="pair"><section class="card"><h1>Add a sign-in code</h1><p>This page can approve customers and replace the app they download, so a password alone doesn’t open it. You’ll also type a code from your phone each time you sign in.</p>
+<p>In an authenticator app, such as Google Authenticator, 1Password or Apple Passwords, add a code and scan this.</p><img class="qr" id="qr" alt="Square code to scan with your authenticator app">
+<div class="code"><p class="mono">Or type this setup key</p><pre><code data-text="secret"></code></pre></div><p>Keep a copy of the setup key somewhere safe, such as your password manager. It gets you back in if you lose your phone. Don’t send it to anyone.</p>
+<form data-form="code"><label>6-digit code from the app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><p class="say" role="alert"></p><button class="btn">Turn on and continue</button></form></section></template>
+
+<template id="code"><section class="card"><h1>Enter your sign-in code</h1><p>Open your authenticator app and type the 6-digit code for Botty admin.</p>
+<form data-form="code"><label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><p class="say" role="alert"></p><button class="btn">Continue</button></form><p>Lost your phone? Add the setup key you saved to a new authenticator app. Without it, the owner of the Supabase project can remove the old code so you can set up a new one.</p></section></template>
 
 <template id="refused"><section class="card"><h1>This account isn’t an admin</h1><p>Sign out and use an admin account, or go to your <a href="access.html">access page</a>.</p></section></template>
 
@@ -40,8 +49,9 @@
 
 <template id="paper"><form class="item"><header><h2 data-text="title"></h2><span class="state" data-text="state"></span></header><label>Title<input name="title" maxlength="120" required></label><label>Full text<textarea name="body" rows="12" placeholder="Paste the agreement here"></textarea></label><label class="tick"><input type="checkbox" name="published"><span>Published</span></label><p class="say" role="alert"></p><button class="btn">Save</button></form></template>
 
-<script src="config.js?v=7"></script>
-<script src="api.js?v=7"></script>
-<script src="admin.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="api.js?v=8"></script>
+<script src="guide.js?v=8"></script>
+<script src="admin.js?v=8"></script>
 </body>
 </html>

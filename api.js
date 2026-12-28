@@ -11,6 +11,8 @@ const botty = (() => {
     unexpected_failure: "Something went wrong on our side. Try again in a few minutes.",
     validation_failed: "Check the email address and try again.",
     email_not_confirmed: "Open the link we emailed you, then sign in.",
+    mfa_verification_failed: "That code isn’t right. Use the one showing now in your authenticator app.",
+    mfa_challenge_expired: "That took too long. Type the code showing now.",
     over_request_rate_limit: "Too many tries. Wait a few minutes, then try again."
   };
   let session = null, renewing = null;
@@ -88,6 +90,20 @@ const botty = (() => {
       if (answer === "weak") throw new Error(say.weak_password);
       if (answer !== "ok") throw new Error("That email and code don’t match, or the code has expired. Check both, or ask for a new code.");
       await enter(await alias(email), password);
+    },
+    // Admins also sign in with a code from an authenticator app. This gives the
+    // one they set up, if any.
+    codeApp: async () => {
+      const { factors = [] } = await (await send("/auth/v1/user", { method: "GET" })).json();
+      const apps = factors.filter(f => f.factor_type === "totp"), ready = apps.find(f => f.status === "verified");
+      // Setups that were never finished would block a new one.
+      if (!ready) for (const f of apps) await send("/auth/v1/factors/" + f.id, { method: "DELETE" });
+      return ready && ready.id;
+    },
+    addCodeApp: async () => (await send("/auth/v1/factors", { body: { factor_type: "totp", friendly_name: "Botty admin", issuer: "Botty admin" } })).json(),
+    enterCode: async (id, code) => {
+      const { id: challenge_id } = await (await send(`/auth/v1/factors/${id}/challenge`)).json();
+      keep(await (await send(`/auth/v1/factors/${id}/verify`, { body: { challenge_id, code } })).json());
     },
     signOut: async () => {
       try { await send("/auth/v1/logout?scope=local"); } catch {}
