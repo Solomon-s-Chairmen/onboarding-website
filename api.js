@@ -1,7 +1,7 @@
 // A small client for the Supabase project in config.js. What each person can
 // see is decided there, by website-access/setup.sql, not by these pages.
 const botty = (() => {
-  const { url, key } = BOTTY_CONFIG, STORE = "botty-session";
+  const { url, key } = BOTTY_CONFIG, STORE = "botty-session", SECRET = "botty-google";
   const say = {
     invalid_credentials: "That email and password don’t match.",
     user_already_exists: "There’s already an account for this email. Sign in instead.",
@@ -11,8 +11,6 @@ const botty = (() => {
     unexpected_failure: "Something went wrong on our side. Try again in a few minutes.",
     validation_failed: "Check the email address and try again.",
     email_not_confirmed: "Open the link we emailed you, then sign in.",
-    mfa_verification_failed: "That code isn’t right. Use the one showing now in your authenticator app.",
-    mfa_challenge_expired: "That took too long. Type the code showing now.",
     over_request_rate_limit: "Too many tries. Wait a few minutes, then try again."
   };
   let session = null, renewing = null;
@@ -77,33 +75,35 @@ const botty = (() => {
       await send("/functions/v1/customer-signup", { body: { email, password }, signedIn: false });
       await enter(await alias(email), password);
     },
-    // Customers and the team share these pages, and only the team signs in with a
-    // real address. Try the likelier one first, then the other.
-    signIn: async (email, password, team = false) => {
-      const ways = [await alias(email), email];
-      if (team) ways.reverse();
-      try { await enter(ways[0], password); }
-      catch (error) { if (error.status !== 400) throw error; await enter(ways[1], password); }
+    // Teammates have an account under their real address instead.
+    signIn: async (email, password) => {
+      try { await enter(await alias(email), password); }
+      catch (error) { if (error.status !== 400) throw error; await enter(email, password); }
+    },
+    // Leaves for Google, which sends the person back here with a one-time code.
+    // The code only works together with the secret kept in this tab.
+    google: async () => {
+      const web = bytes => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+      const secret = web(crypto.getRandomValues(new Uint8Array(48)));
+      sessionStorage.setItem(SECRET, secret);
+      const proof = web(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret))));
+      location.assign(url + "/auth/v1/authorize?" + new URLSearchParams({ provider: "google", redirect_to: location.origin + location.pathname, code_challenge: proof, code_challenge_method: "s256", prompt: "select_account" }));
+    },
+    // Finishes that when the person comes back. Does nothing on other visits.
+    fromGoogle: async () => {
+      const back = new URLSearchParams(location.search), code = back.get("code"), failed = back.get("error");
+      if (!code && !failed) return;
+      history.replaceState(null, "", location.pathname);
+      const secret = sessionStorage.getItem(SECRET);
+      sessionStorage.removeItem(SECRET);
+      if (failed || !secret) throw new Error("The Google sign-in didn’t finish. Try again.");
+      keep(await (await send("/auth/v1/token?grant_type=pkce", { body: { auth_code: code, code_verifier: secret }, signedIn: false })).json());
     },
     resetPassword: async (email, code, password) => {
       const answer = await (await send("/rest/v1/rpc/reset_password", { body: { p_email: email, p_code: code, p_password: password }, signedIn: false })).json();
       if (answer === "weak") throw new Error(say.weak_password);
       if (answer !== "ok") throw new Error("That email and code don’t match, or the code has expired. Check both, or ask for a new code.");
       await enter(await alias(email), password);
-    },
-    // Admins also sign in with a code from an authenticator app. This gives the
-    // one they set up, if any.
-    codeApp: async () => {
-      const { factors = [] } = await (await send("/auth/v1/user", { method: "GET" })).json();
-      const apps = factors.filter(f => f.factor_type === "totp"), ready = apps.find(f => f.status === "verified");
-      // Setups that were never finished would block a new one.
-      if (!ready) for (const f of apps) await send("/auth/v1/factors/" + f.id, { method: "DELETE" });
-      return ready && ready.id;
-    },
-    addCodeApp: async () => (await send("/auth/v1/factors", { body: { factor_type: "totp", friendly_name: "Botty admin", issuer: "Botty admin" } })).json(),
-    enterCode: async (id, code) => {
-      const { id: challenge_id } = await (await send(`/auth/v1/factors/${id}/challenge`)).json();
-      keep(await (await send(`/auth/v1/factors/${id}/verify`, { body: { challenge_id, code } })).json());
     },
     signOut: async () => {
       try { await send("/auth/v1/logout?scope=local"); } catch {}
