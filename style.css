@@ -97,4 +97,5 @@ form{display:grid;gap:18px;justify-items:start}form label{display:grid;gap:7px;w
 .foot-note{grid-column:1/-1;padding:12px 22px;border-top:1px solid var(--line)}
 p .text{padding:0;font:inherit;text-align:left}select{font-family:inherit;font-size:inherit;color:inherit}
 .tell{display:grid;justify-items:start}.tell p{padding:10px 14px;border-radius:9px;background:var(--raise);overflow-wrap:anywhere}
-@media(max-width:700px){.rail,.app .acct{display:none}.screen{grid-template-columns:minmax(0,1fr)}.app .row i{margin-left:auto}.month{display:none}}
+.onmac{margin:10px 0}
+@media(max-width:700px){.onmac,.rail,.app .acct{display:none}.screen{grid-template-columns:minmax(0,1fr)}.app .row i{margin-left:auto}.month{display:none}}
