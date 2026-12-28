@@ -1,5 +1,5 @@
 // The admin page. Everything here is refused by the server unless the signed-in
-// account is in the admins table. Text from customers is only ever set as text.
+// Google account is in the admin_emails table. Text from customers is only ever set as text.
 {
 const $ = id => document.getElementById(id);
 const view = $("view");
@@ -17,26 +17,15 @@ const day = time => new Date(time).toLocaleString([], { dateStyle: "medium", tim
 
 const load = async () => {
   if (!botty.ready) return show("closed");
+  try { await botty.fromGoogle(); }
+  catch (error) { show("enter"); view.querySelector(".say").textContent = error.message; return; }
   if (!botty.email) return show("enter");
   try {
-    const me = await botty.call("my_access");
-    if (!me.admin) return me.staff ? await askCode() : show("refused");
+    if (!(await botty.call("my_access")).admin) return show("refused", { email: botty.email });
     show("panel");
     pick("requests");
     await Promise.all([loadRequests(), loadPapers(), loadFiles()]);
   } catch (error) { botty.email ? show("failed", { problem: error.message }) : show("enter"); }
-};
-
-// An admin has signed in with their password but not yet with a code.
-let factor = null;
-const askCode = async () => {
-  factor = await botty.codeApp();
-  if (factor) return show("code");
-  const made = await botty.addCodeApp();
-  factor = made.id;
-  show("pair", { secret: made.totp.secret });
-  $("qr").src = "data:image/svg+xml;utf-8," + encodeURIComponent(made.totp.qr_code);
-  addCopyButtons(view);
 };
 
 const done = (say, text) => { say.classList.add("good"); say.textContent = text; };
@@ -163,10 +152,9 @@ view.addEventListener("submit", async e => {
   if (!kind) return;
   e.preventDefault();
   const button = form.querySelector("button"), say = form.querySelector(".say");
-  button.disabled = true; say.classList.remove("good"); say.textContent = !uploads[kind] ? "" : "Uploading. Keep this page open.";
+  button.disabled = true; say.classList.remove("good"); say.textContent = kind === "enter" ? "" : "Uploading. Keep this page open.";
   try {
-    if (kind === "enter") { await botty.signIn(form.elements.email.value.trim(), form.elements.password.value, true); return await load(); }
-    if (kind === "code") { await botty.enterCode(factor, form.elements.code.value.replace(/\s/g, "")); return await load(); }
+    if (kind === "enter") return await botty.google();
     await uploads[kind](form.elements.file.files[0]);
     form.reset();
     done(say, "Uploaded.");

@@ -23,7 +23,7 @@ const load = async () => {
   if (!botty.email) return show(location.hash || botty.known ? "enter" : "join");
   try { access = await botty.call("my_access"); }
   catch (error) { return botty.email ? show("failed", { problem: error.message }) : show("enter"); }
-  if ((access.admin || access.staff) && !$("admin")) {
+  if (access.admin && !$("admin")) {
     const link = Object.assign(document.createElement("a"), { id: "admin", href: "admin.html", className: "btn ghost", textContent: "Admin page" });
     $("out").before(link);
   }

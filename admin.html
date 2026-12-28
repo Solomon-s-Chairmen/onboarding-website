@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width">
 <title>Botty admin</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=10" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div class="frame">
@@ -22,18 +22,11 @@
 
 <template id="failed"><section class="card"><h1>This page didn’t load</h1><p data-text="problem"></p><button type="button" class="btn" data-do="reload">Try again</button></section></template>
 
-<template id="enter"><section class="card"><h1>Admin sign in</h1>
-<form data-form="enter"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><p class="say" role="alert"></p><button class="btn">Sign in</button></form></section></template>
+<template id="enter"><section class="card"><h1>Admin sign in</h1><p>Only approved admin accounts can open this page.</p>
+<form data-form="enter"><p class="say" role="alert"></p><button class="btn ghost"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.9c-.6 3-2.2 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button></form><p>Not an admin? Go to your <a href="access.html">access page</a>.</p></section></template>
 
-<template id="pair"><section class="card"><h1>Add a sign-in code</h1><p>This page can approve customers and replace the app they download, so a password alone doesn’t open it. You’ll also type a code from your phone each time you sign in.</p>
-<p>In an authenticator app, such as Google Authenticator, 1Password or Apple Passwords, add a code and scan this.</p><img class="qr" id="qr" alt="Square code to scan with your authenticator app">
-<div class="code"><p class="mono">Or type this setup key</p><pre><code data-text="secret"></code></pre></div><p>Keep a copy of the setup key somewhere safe, such as your password manager. It gets you back in if you lose your phone. Don’t send it to anyone.</p>
-<form data-form="code"><label>6-digit code from the app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><p class="say" role="alert"></p><button class="btn">Turn on and continue</button></form></section></template>
-
-<template id="code"><section class="card"><h1>Enter your sign-in code</h1><p>Open your authenticator app and type the 6-digit code for Botty admin.</p>
-<form data-form="code"><label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><p class="say" role="alert"></p><button class="btn">Continue</button></form><p>Lost your phone? Add the setup key you saved to a new authenticator app. Without it, the owner of the Supabase project can remove the old code so you can set up a new one.</p></section></template>
-
-<template id="refused"><section class="card"><h1>This account isn’t an admin</h1><p>Sign out and use an admin account, or go to your <a href="access.html">access page</a>.</p></section></template>
+<template id="refused"><section class="card"><h1>This account isn’t an admin</h1><p>You’re signed in as <b data-text="email"></b>. Continue with an approved Google account, or go to your <a href="access.html">access page</a>.</p>
+<form data-form="enter"><p class="say" role="alert"></p><button class="btn ghost"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.9c-.6 3-2.2 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button></form></section></template>
 
 <template id="panel"><div class="bar" role="group" aria-label="Admin sections"><button type="button" data-tab="requests">Requests</button><button type="button" data-tab="agreements">Agreements</button><button type="button" data-tab="files">Setup files</button><button type="button" data-tab="manual">Manual</button></div>
 <section class="desk" id="requests"><h1>Access requests</h1><p>Before you approve someone, ask them for the code on their access page and type it here. It shows that the request really came from them. If you know them, ask in your usual chat or by phone, in case someone else used their name.</p><p><span id="total" role="status"></span> <button type="button" class="text" data-do="refresh">Check for new requests</button></p><div id="list"></div></section>
@@ -53,9 +46,9 @@
 
 <template id="paper"><form class="item"><header><h2 data-text="title"></h2><span class="state" data-text="state"></span></header><label>Title<input name="title" maxlength="120" required></label><label>Full text<textarea name="body" rows="12" placeholder="Paste the agreement here"></textarea></label><label class="tick"><input type="checkbox" name="published"><span>Published</span></label><p class="say" role="alert"></p><button class="btn">Save</button></form></template>
 
-<script src="config.js?v=8"></script>
-<script src="api.js?v=8"></script>
-<script src="guide.js?v=8"></script>
-<script src="admin.js?v=8"></script>
+<script src="config.js?v=10"></script>
+<script src="api.js?v=10"></script>
+<script src="guide.js?v=10"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>
