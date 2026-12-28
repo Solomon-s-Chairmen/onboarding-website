@@ -5,15 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wndafklsjmcxxyebprgy.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width">
 <title>Botty: automated futures trading for your Mac</title>
-<meta name="description" content="Botty is a Mac app that trades Micro Nasdaq-100 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
+<meta name="description" content="Botty is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Botty: automated futures trading for your Mac">
-<meta property="og:description" content="Botty is a Mac app that trades Micro Nasdaq-100 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
+<meta property="og:description" content="Botty is a Mac app that trades Micro Nasdaq-100 or Micro S&amp;P 500 futures by fixed rules on your own TopstepX account. See how it works, what it costs and how to request access.">
 <meta property="og:image" content="https://solomon-s-chairmen.github.io/onboarding-website/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div class="frame">
@@ -31,11 +31,11 @@
 <div class="art"><canvas data-ascii="candles" data-live role="img" aria-label="Turning 3D trading candles drawn in text characters"></canvas><p class="mono l">Illustration, not real prices</p><p class="mono r">Move your pointer over it</p></div></section>
 
 <section class="stats" aria-label="Botty’s standard settings">
-<div><p class="mono">Market <span class="dots"><i></i></span></p><b>MNQ</b><p>Micro Nasdaq-100 futures</p></div>
-<div><p class="mono">Position size <span class="dash"><i></i><i></i><i></i><i></i><i></i></span></p><b>5</b><p>micro contracts</p></div>
+<div><p class="mono">Market <span class="dots"><i></i></span></p><b>MNQ or MES</b><p>Micro Nasdaq-100 or Micro S&amp;P 500 futures, depending on the strategy</p></div>
+<div><p class="mono">Position size <span class="dash"><i></i><i></i><i></i><i></i><i></i></span></p><b>5 or 10</b><p>micro contracts at most, depending on the strategy</p></div>
 <div><p class="mono">Daily loss limit <span class="steps"><i></i><i></i><i></i><i></i><i></i></span></p><b>$300</b><p>then no new trades that day</p></div>
 <div><p class="mono">Full bad day <span class="steps"><i></i><i></i><i></i><i></i><i></i></span></p><b>About $800</b><p>if the last trade also hits its $500 loss limit</p></div>
-<div><p class="mono">Daily profit <span class="steps up"><i></i><i></i><i></i><i></i><i></i></span></p><b>$1,000</b><p>then it stops for the day</p></div>
+<div><p class="mono">Daily profit <span class="steps up"><i></i><i></i><i></i><i></i><i></i></span></p><b>$1,000</b><p>then it stops for the day. The MES strategy stops at $600.</p></div>
 <p class="foot-note">These are the standard settings. You can change them in Botty.</p></section>
 
 <section id="how"><div class="head mid"><p class="mono">How it works</p><h2>Connect once. Then press Start.</h2></div>
@@ -126,11 +126,11 @@
 <template id="mine"><section class="keycard"><div><p class="mono">You have access</p><h2>Your license key</h2><p>You’ll paste it into Botty in step 6. It’s only for you, so don’t share it.</p></div>
 <div><div class="code"><p class="mono">License key</p><pre><code></code></pre></div><p>Your key works on one Mac at a time. <a href="access.html#move">Move to a new Mac</a></p></div></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
-<script src="config.js?v=10"></script>
-<script src="api.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="api.js?v=11"></script>
 <script src="three.min.js"></script>
-<script src="visuals.js?v=10"></script>
-<script src="guide.js?v=10"></script>
-<script src="page.js?v=10"></script>
+<script src="visuals.js?v=11"></script>
+<script src="guide.js?v=11"></script>
+<script src="page.js?v=11"></script>
 </body>
 </html>
