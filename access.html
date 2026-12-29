@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width">
 <title>Harvest access and setup</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon.svg?v=14" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=15" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div class="frame">
@@ -16,9 +16,12 @@
 <main id="top">
 <ol class="path" id="path" aria-label="Steps to access"><li>Request</li><li>Approval</li><li>Agreements</li><li>Setup</li></ol>
 <div id="view"><noscript><section class="card"><h1>Turn on JavaScript</h1><p>This page needs it to sign you in.</p></section></noscript></div>
+<section id="signed" class="more" hidden><h2>Agreements you signed</h2><p>This is the wording you agreed to. You can read it or save a copy at any time.</p><div id="papers"></div></section>
 </main>
 <footer><div class="foot"><p><b>Harvest</b><br>Made by AC Capital.</p><p><a href="./">Home</a><a href="./#packages">Packages</a></p><p><a href="./#safety">Risk and safety</a><a href="./#help">Questions</a></p><p>Not affiliated with or endorsed by Topstep or ProjectX.</p><p class="all">Futures trading carries a substantial risk of loss and isn’t suitable for everyone. Harvest is software that you run yourself. It isn’t personal advice, and it can’t promise a profit, a passed evaluation or a payout. Past and simulated results don’t predict future results.</p></div></footer>
 </div>
+
+<template id="paper"><details><summary><b></b><small></small></summary><div class="paper" tabindex="0" role="region"></div><button type="button" class="btn ghost">Save a copy</button></details></template>
 
 <template id="closed"><section class="card"><h1>Access requests open soon</h1><p>We’re still setting this up. Check back shortly.</p><a class="btn ghost" href="./">Back to the home page</a></section></template>
 
@@ -49,18 +52,18 @@
 <template id="ended"><section class="card"><h1>Your access has ended</h1><p>Your license key is turned off. If Harvest is running, it takes no new trades and stops by itself within about 30 minutes, or later if a trade is open. Then check TopstepX for open positions and working orders.</p><p>If you think this is a mistake, contact the person who gave you access.</p></section></template>
 
 <template id="agree"><section class="card wide"><p class="mono" data-text="count"></p><p data-text="why"></p><h1 data-text="title"></h1><div class="paper" data-text="body" tabindex="0" role="region" aria-label="Agreement text"></div>
-<form data-form="agree"><label>Type your full name to sign<input name="name" autocomplete="name" maxlength="100" required></label><label class="tick"><input type="checkbox" required><span>I’ve read this and I agree to it.</span></label><p class="say" role="alert"></p><button class="btn">Agree and continue</button></form></section></template>
+<form data-form="agree"><p id="unread" role="status">Scroll to the end of this agreement to sign it.</p><fieldset disabled><label>Type your full name to sign<input name="name" autocomplete="name" maxlength="100" required></label><label class="tick"><input type="checkbox" required><span>I’ve read this and I agree to it.</span></label><p class="say" role="alert"></p><button class="btn">Agree and continue</button></fieldset></form></section></template>
 
-<template id="open"><section class="keycard"><div><p class="mono">You have access</p><h1>Your license key</h1><p>You’ll paste it into Harvest in step 6. It’s only for you, so don’t share it.</p></div>
+<template id="open"><section class="keycard"><div><p class="mono">You have access</p><h1>Your license key</h1><p>You’ll paste it into Harvest in step 6. It’s only for you, so don’t share it.</p><p id="reread" hidden><a href="#signed">Read the agreements you signed</a></p></div>
 <div><div class="code"><p class="mono">License key</p><pre><code data-text="license"></code></pre></div><details id="move"><summary>Move to a new Mac</summary><p>Your key works on one Mac at a time. Stop Harvest on the old Mac and check TopstepX for open trades. Then ask us to move your key. We do this by hand, so ask before the day you need it.</p><p data-text="moved"></p><button type="button" class="btn ghost" data-do="move">Ask to move my key</button><p class="say" role="alert"></p></details></div></section>
 <section class="phone"><p><b>Setup happens on your Mac.</b> Send yourself this page and open it there.</p><button type="button" class="btn ghost" data-do="share">Send link to my Mac</button></section>
 <div id="guide"><p class="wait">Loading your setup guide</p></div></template>
 
-<script src="config.js?v=14"></script>
-<script src="api.js?v=14"></script>
+<script src="config.js?v=15"></script>
+<script src="api.js?v=15"></script>
 <script src="three.min.js" defer></script>
-<script src="visuals.js?v=14" defer></script>
-<script src="guide.js?v=14" defer></script>
-<script src="access.js?v=14" defer></script>
+<script src="visuals.js?v=15" defer></script>
+<script src="guide.js?v=15" defer></script>
+<script src="access.js?v=15" defer></script>
 </body>
 </html>
