@@ -15,6 +15,7 @@ const show = (name, words = {}, step = 0) => {
   $("who").textContent = botty.email || "";
   $("out").hidden = !botty.email;
   addCopyButtons(view);
+  $("signed").hidden = !botty.email || !access?.signed;
 };
 
 const load = async () => {
@@ -23,6 +24,7 @@ const load = async () => {
   if (!botty.email) return show(location.hash || botty.known ? "enter" : "join");
   try { access = await botty.call("my_access"); }
   catch (error) { return botty.email ? show("failed", { problem: error.message }) : show("enter"); }
+  if (access.signed) signedPapers();
   if (access.admin && !$("admin")) {
     const link = Object.assign(document.createElement("a"), { id: "admin", href: "admin.html", className: "btn ghost", textContent: "Admin page" });
     $("out").before(link);
@@ -32,10 +34,12 @@ const load = async () => {
   if (access.status === "declined") return show(access.ended ? "ended" : "declined", { code: access.code }, 1);
   if (!access.open) {
     const [next] = access.agreements, left = access.agreements.length;
-    return show("agree", { ...next, count: `${left} agreement${left > 1 ? "s" : ""} to accept`,
+    show("agree", { ...next, count: `${left} agreement${left > 1 ? "s" : ""} to accept`,
       why: access.signed ? "This agreement is new or has changed. Accept it to open your setup again." : "You’re approved. Read and accept this to open your setup." }, 2);
+    return untilRead(view.querySelector(".paper"), view.querySelector("fieldset"));
   }
   show("open", { license: access.license_key, moved: moved() }, 3);
+  $("reread").hidden = !access.signed;
   view.querySelector("[data-do=move]").hidden = access.switch_requested;
   // Someone waiting on a move, or just moved, sees the answer without looking for it.
   const lately = access.switched_at && Date.now() - new Date(access.switched_at) < 7 * 864e5;
@@ -43,6 +47,42 @@ const load = async () => {
   await openGuide($("guide"));
   // Harvest’s “Where do I find these?” links here, and the license key is at the top.
   if (location.hash === "#setup") scrollTo(0, 0);
+};
+
+// Signing stays locked until the end of the agreement has been on screen.
+const untilRead = (paper, sign) => {
+  const look = () => {
+    if (!paper.clientHeight || paper.scrollTop + paper.clientHeight < paper.scrollHeight - 8) return;
+    sign.disabled = false;
+    $("unread").textContent = "You’ve reached the end. You can sign it now.";
+    paper.removeEventListener("scroll", look);
+    size.disconnect();
+  };
+  const size = new ResizeObserver(look);
+  paper.addEventListener("scroll", look);
+  size.observe(paper);
+};
+
+// Every agreement they signed, with the wording they saw, even after access ends.
+const signedPapers = async () => {
+  const list = $("papers");
+  let papers;
+  try { papers = await botty.call("my_agreements"); }
+  catch (error) { return void (list.textContent = error.message); }
+  list.replaceChildren(...papers.map(paper => {
+    const row = $("paper").content.cloneNode(true);
+    const signed = `Signed by ${paper.name} on ${new Date(paper.signed_at).toLocaleDateString([], { dateStyle: "long" })}`;
+    row.querySelector("b").textContent = paper.title;
+    row.querySelector("small").textContent = signed;
+    row.querySelector(".paper").textContent = paper.body;
+    row.querySelector(".paper").setAttribute("aria-label", paper.title);
+    row.querySelector("button").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([`${paper.title}\n\n${paper.body}\n\n${signed}\n`], { type: "text/plain;charset=utf-8" }));
+      Object.assign(document.createElement("a"), { href: url, download: `${paper.title}.txt` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    return row;
+  }));
 };
 
 const moved = () => access.switch_requested ? "We have your request. Come back here to see when your key is ready."
